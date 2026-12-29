@@ -1,0 +1,7 @@
+.ipynb_checkpoints/
+.env*
+__pycache__/
+*.zip
+/hospital_crm.db
+/hospital_crm_export.csv
+/outreach_drafts.json

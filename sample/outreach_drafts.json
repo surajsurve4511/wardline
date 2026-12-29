@@ -1,0 +1,87 @@
+[
+  {
+    "hospital": "Jaslok Hospital and Research Centre",
+    "source_url": "https://www.jaslokhospital.net/",
+    "status": "Drafted",
+    "model": "Illustrative sample · Codex, no Gemini call",
+    "subject": "Radiation Oncology claims across treatment sessions",
+    "body": "Hello Jaslok operations team,\n\nFor Radiation Oncology, how do you reconcile delivered fractions with the treatment plan before submitting a claim?\n\nOur AI assistant could compare the session log with the approved plan and flag discrepancies for a billing specialist. The same review could check that the final treatment summary is ready for the discharge packet.\n\nWould a short walkthrough using a fictional course of treatment be useful?",
+    "follow_up": "Would it help to see a sample exception report for a rescheduled radiation session?",
+    "subject_evidence": {
+      "value": "Radiation Oncology",
+      "url": "https://www.jaslokhospital.net/",
+      "excerpt": "Plastic & Reconstructive Surgery Psychiatry Psychology Radiation Oncology Respiratory Medicine Rheumatology Robotic Surgery Spin"
+    },
+    "drafted_at": "2026-12-29T10:00:35+00:00",
+    "follow_up_at": "2027-01-02T10:00:35+00:00",
+    "trigger": "Day 4: review only if sent and unanswered"
+  },
+  {
+    "hospital": "Lilavati Hospital and Research Centre",
+    "source_url": "https://www.lilavatihospital.com/",
+    "status": "Drafted",
+    "model": "Illustrative sample · Codex, no Gemini call",
+    "subject": "Liver Transplant and HPB Surgery claim reviews",
+    "body": "Hello Lilavati team,\n\nIn Liver Transplant and HPB Surgery, an operative plan can change after the initial authorization. Who checks whether the final procedure still matches the approved scope?\n\nWe offer an AI tool that compares the operative note, authorization and itemized bill. It highlights differences for a reviewer before the discharge claim goes to the insurer.\n\nCould we walk your insurance desk through a simulated change in procedure in 15 minutes?",
+    "follow_up": "May I send a side-by-side example of an initial authorization and a revised procedure for your team to review?",
+    "subject_evidence": {
+      "value": "Liver Transplant and HPB Surgery",
+      "url": "https://www.lilavatihospital.com/",
+      "excerpt": "ns Media & Press Releases Specialities Pain Management Liver Transplant and HPB Surgery Gastrointestinal Surgery Hypertension Clinic Cardiolog"
+    },
+    "drafted_at": "2026-12-29T10:00:35+00:00",
+    "follow_up_at": "2027-01-02T10:00:35+00:00",
+    "trigger": "Day 4: review only if sent and unanswered"
+  },
+  {
+    "hospital": "Kokilaben Dhirubhai Ambani Hospital",
+    "source_url": "https://www.kokilabenhospital.com/",
+    "status": "Drafted",
+    "model": "Illustrative sample · Codex, no Gemini call",
+    "subject": "Device records for Cardiac Sciences claims",
+    "body": "Hello Kokilaben operations team,\n\nFor a Cardiac Sciences case involving a stent, when does your team check the implant label against the final bill?\n\nOur AI assistant can pair device details in the procedure report with billed items and flag missing documentation before discharge. A claims reviewer decides which discrepancies need clarification.\n\nWould you be open to testing the checklist on a fictional cardiac case in a short demo?",
+    "follow_up": "Could I share a sample checklist covering the stent label, procedure report and billed device?",
+    "subject_evidence": {
+      "value": "Cardiac Sciences",
+      "url": "https://www.kokilabenhospital.com/",
+      "excerpt": "of Excellence Accident & Emergency Bone & Joint Cancer Cardiac Sciences Children Children's Heart Cosmetology & Plastic Surger"
+    },
+    "drafted_at": "2026-12-29T10:00:35+00:00",
+    "follow_up_at": "2027-01-02T10:00:35+00:00",
+    "trigger": "Day 4: review only if sent and unanswered"
+  },
+  {
+    "hospital": "Sakra World Hospital",
+    "source_url": "https://www.sakraworldhospital.com/",
+    "status": "Drafted",
+    "model": "Illustrative sample · Codex, no Gemini call",
+    "subject": "Robotic Assisted Orthopaedic Surgery discharge checks",
+    "body": "Hello Sakra operations team,\n\nYour site lists both Robotic Assisted Orthopaedic Surgery and Robotic Assisted Rehabilitation. When a patient moves between those services, how does your team distinguish inpatient charges from planned rehabilitation?\n\nOur AI claims assistant can compare the discharge plan with the insurer’s authorization and highlight sessions that may require a separate approval.\n\nCould we show you that handoff using a sample knee surgery case?",
+    "follow_up": "Would a mock discharge plan showing which rehabilitation sessions need an authorization check be useful?",
+    "subject_evidence": {
+      "value": "Robotic Assisted Orthopaedic Surgery",
+      "url": "https://www.sakraworldhospital.com/",
+      "excerpt": "tres & Specialities Doctors Pay Online Robotic Surgery Robotic Assisted Orthopaedic Surgery Robotic Assisted Urological Surgery Robotic Assisted G"
+    },
+    "drafted_at": "2026-12-29T10:00:36+00:00",
+    "follow_up_at": "2027-01-02T10:00:36+00:00",
+    "trigger": "Day 4: review only if sent and unanswered"
+  },
+  {
+    "hospital": "Breach Candy Hospital Trust",
+    "source_url": "https://www.breachcandyhospital.org/",
+    "status": "Drafted",
+    "model": "Illustrative sample · Codex, no Gemini call",
+    "subject": "Infusion documentation for Medical Oncology",
+    "body": "Hello Breach Candy operations team,\n\nI noticed your Medical Oncology service and online insurance forms. For an infusion visit, how does the claims team confirm that the administered dose matches the billed quantity?\n\nOur AI assistant could check the medication administration record against invoice units and flag a mismatch before discharge. Staff could then review the relevant entries together.\n\nWould a ten-minute demo using a simulated infusion claim be worthwhile?",
+    "follow_up": "May I send a sample review showing how a dose recorded in milligrams maps to billed vial units?",
+    "subject_evidence": {
+      "value": "Medical Oncology",
+      "url": "https://www.breachcandyhospital.org/",
+      "excerpt": "ecology Paediatrics EEG and EMG Maxillo Facial Surgery Medical Oncology GI & Hepatopancreatobiliary Surgery Laboratory Service"
+    },
+    "drafted_at": "2026-12-29T10:00:36+00:00",
+    "follow_up_at": "2027-01-02T10:00:36+00:00",
+    "trigger": "Day 4: review only if sent and unanswered"
+  }
+]
