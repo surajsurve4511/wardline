@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wardline · Hospital intelligence</title>
+<style>:root{--ink:#172d43;--muted:#61738a;--line:#e1e7ee;--teal:#087b6d;--rail:224px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7fb;font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px;line-height:1.35}h2{font-size:17px;letter-spacing:-.45px}h3{font-size:15px;margin:20px 0 9px}
+button,input,select,textarea,a{font:inherit;color:inherit}
+button,select,input,textarea,.actions a{background:white;padding:10px 14px;border:1px solid #d8e0e9;border-radius:9px;min-width:0}
+button,select,.actions a{font-weight:550;cursor:pointer;font-size:13px}
+button,header,.row,.brand,.profile,.actions,.tabs,.filters,.sub,.line,.identity,.stat,.tags,.search,.fit,.chart,.legend div,.overline,#questionForm,#examples{display:flex;align-items:center;gap:10px}
+button{justify-content:center;transition:background .15s,border-color .15s}
+button:hover,.actions a:hover{background:#f1f6fa;border-color:#bacad8}
+button:disabled{opacity:.55;cursor:default}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #67bcf0;outline-offset:2px}
+svg{flex-shrink:0;display:block}.spacer{flex:1}
+.primary{color:white;border-color:var(--teal);background:var(--teal);box-shadow:0 2px 3px #10374513}.primary:hover{background:#076458;color:white;border-color:#076458}
+.muted,.sub,footer,.empty,dialog p,small{color:var(--muted);font-size:13px}
+small{font-size:12px;display:block;font-weight:450}
+.overline,.labels{text-transform:uppercase;font-size:10.5px;letter-spacing:1.15px;font-weight:700}
+aside{width:var(--rail);background:#10293e;color:#e8f3fd;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:0 15px;overflow:auto;z-index:5}
+.brand{height:77px;padding-left:10px;font-size:23px;color:white;letter-spacing:-.95px;font-weight:730}
+nav .overline{margin:27px 14px 12px;color:#92aabf}
+nav button{background:transparent;border:0;color:#c4d4e3;width:100%;justify-content:start;padding:13px 15px;gap:13px;margin:4px 0;font-size:14px;font-weight:500}
+nav button:hover{background:#1e3b51}nav .active,nav .active:hover{color:#a5f8df;background:#1a494f}nav small{margin-left:auto;color:#cae0ef;background:#ffffff18;padding:1px 7px;border-radius:6px}
+.railbottom{margin-top:auto;padding-top:36px}.engine{background:#ffffff08;border:1px solid #ffffff18;padding:14px;border-radius:12px;font-size:12px}
+#indicator{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e9b65a;margin-right:8px}#indicator.ready{background:#7ae6bb}
+.railbottom small{color:#a2b9ca;margin-top:3px;font-size:11px}.profile{margin-top:20px;border-top:1px solid #ffffff1f;padding:20px 6px;font-size:13px;font-weight:600}.profile b{display:grid;place-items:center;background:#d3e5fc;color:#16426e;width:36px;height:36px;border-radius:50%}
+#shell{margin-left:var(--rail)}
+header{height:70px;background:white;padding:0 3.3%;border-bottom:1px solid var(--line)}
+#crumb{color:var(--muted);font-size:13px}#crumb span{margin:0 9px;color:#a4b1c1}#crumb b{color:var(--ink)}
+#ask{border:none;background:#f1effe;color:#6052a6}#menu{display:none}header select,header button{padding:8px 12px}
+main{margin:auto;max-width:1480px;padding:26px 3.3% 10px}
+.row,.line{justify-content:space-between}.titlebar{margin-bottom:22px}#subtitle{margin-top:3px;font-size:14px}
+.card,dialog{background:white;border-radius:15px;border:1px solid var(--line);box-shadow:0 2px 4px #223e5904}
+#metrics,#insights{display:grid;gap:17px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.stat{padding:18px 20px;gap:14px;justify-content:start;text-align:left;color:var(--muted);font-weight:500}
+.stat b{display:block;font-size:27px;line-height:1.2;margin-top:3px;color:var(--ink);font-weight:670;letter-spacing:-.7px}
+.tile,#spark{width:42px;height:42px;background:#e3f3fb;color:#2876ac;display:grid;place-items:center;border-radius:12px;flex-shrink:0}
+.stat:nth-child(2) .tile,.tint1{background:#ddf6ef;color:#08836d}.stat:nth-child(3) .tile,.tint2,#spark{background:#eeebff;color:#7656c1}.stat:nth-child(4) .tile,.tint3{background:#fff2dc;color:#bc7220}
+#insights{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr)}
+.focus{position:relative;background:linear-gradient(110deg,#e5f7f3,#e8f4ff);overflow:hidden;border-color:#d3e9ed;display:flex;align-items:center;min-height:211px}
+#sky{position:absolute;bottom:0;right:0;width:46%;height:auto}
+.focuscopy{padding:22px 0 22px 24px;position:relative;width:61%}.focuscopy .overline{color:#096b65;gap:7px;letter-spacing:.95px}
+.focus h2{font-size:21px;line-height:1.24;margin:12px 0 6px;overflow-wrap:anywhere}
+.focus p{font-size:12.5px;color:#405e70}.focus button{margin-top:18px;padding:9px 14px}
+.distribution{padding:19px 22px}.chart{gap:7%;justify-content:space-evenly;margin-top:13px}
+.ring{width:min(43%,138px);position:relative}.ring svg{width:100%;transform:rotate(-90deg);fill:none;stroke-width:10}.ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--muted);font-size:12px}.ring b{color:var(--ink);font-size:26px;line-height:1.15}
+.legend{flex:1;max-width:210px;font-size:12px;color:#52647b}.legend div{gap:7px;margin:12px 0}.legend b{margin-left:auto;color:var(--ink);font-size:14px}.legend i{width:9px;height:9px;background:#128676;border-radius:50%}.legend div:nth-child(2) i{background:#6681de}.legend div:last-child i{background:#bbcae1}
+#board{overflow:hidden}.boardhead{padding:17px 21px;justify-content:start}#count{background:#eef2f7;padding:2px 8px;border-radius:7px;font-size:12px}#viewall,.arrow,.identity button{border:none;background:transparent;color:var(--teal);padding:4px}
+.filters{flex-wrap:wrap;padding:0 21px 17px}.search{flex:1;min-width:215px;border:1px solid #d8e0e9;border-radius:9px;padding:0 10px;color:var(--muted)}.search input{border:none;flex:1;padding-left:0;font-size:13px}
+.lead{display:grid;grid-template-columns:minmax(235px,2fr) minmax(155px,1.15fr) minmax(92px,.65fr) 92px 24px;gap:15px;align-items:center;padding:14px 22px;border-top:1px solid #eaf0f5;font-size:13px}
+.lead:hover{background:#f9fbfe}.lead.labels{color:var(--muted);font-size:10.5px;background:#f7f9fc;padding-block:11px}
+.identity .tile{width:35px;height:35px;border-radius:9px}
+.identity button{display:block;color:var(--ink);text-align:left;line-height:1.4;overflow-wrap:anywhere;padding:0}.identity small{margin-top:4px;font-size:11.5px}.identity button:hover,.arrow:hover{color:var(--teal);text-decoration:underline}
+input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px;flex-shrink:0}
+.fit{font-weight:700;font-variant-numeric:tabular-nums}.high{color:#0a826d}.medium{color:#506bd1}.low{color:#6983a9}.opp{color:#4d6177;font-size:12.5px}
+.badge{display:inline-flex;gap:6px;align-items:center;justify-self:start;border-radius:20px;color:#5c4bb0;background:#f1effe;padding:4px 10px;font-weight:550;font-size:11.5px}
+.badge:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.approved{background:#dcf7ed;color:#07775e}.arrow{color:#758da3}
+footer{font-size:12px;text-align:center;padding:22px}
+dialog{width:min(94vw,490px);padding:26px;color:var(--ink);max-height:94dvh;overflow:auto}
+dialog::backdrop{background:#0a203563;backdrop-filter:blur(2px)}
+#drawer{margin:0 0 0 auto;width:min(100vw,650px);height:100dvh;max-height:100dvh;border-radius:16px 0 0 16px;padding:25px 30px}
+#drawer h2{font-size:23px;line-height:1.25;margin-top:13px}
+#drawer .overline{color:var(--teal)}button[data-close]{font-size:20px;padding:0;width:32px;height:32px}
+#comparison{width:min(95vw,1000px)}#comparebody{overflow:auto}table{border-collapse:collapse;margin-top:20px;text-align:left;font-size:13px}td,th{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;min-width:150px}td{min-width:210px}th{background:#f6f9fc}th button{color:var(--teal);text-align:left}
+.sub,.tags,.actions,.bottom,#examples{flex-wrap:wrap}.sub{margin:12px 0}.tags{gap:6px}.tags span,#examples button{padding:5px 10px;font-size:12px;border-radius:18px;border:1px solid var(--line);background:#f7f9fc}
+.tabs{border-bottom:1px solid var(--line);margin:15px 0}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted)}.tabs .current{color:var(--teal);border-color:var(--teal)}
+.note,#run{padding:14px 16px;border-radius:10px;background:#e2f5ee;margin:15px 0;color:#205a50;font-size:13px}
+label.field,dialog label{display:block;font-weight:600;margin:16px 0;font-size:13px}label.field input,textarea,dialog input,dialog select{display:block;width:100%;margin-top:6px;font-weight:400;font-size:14px;line-height:1.55}
+textarea{resize:vertical}textarea:read-only,input:read-only{background:#f6f9fc}
+#wordcount{float:right;color:var(--muted);font-weight:400}.datum{padding:11px 0;gap:20px;border-bottom:1px solid var(--line)}.datum b{text-align:right}
+summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit}pre,#detail,.result{overflow-wrap:anywhere}mark{background:#ffebae}.empty{padding:30px}
+dialog p{margin:13px 0}.bottom{margin:18px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#143a50;color:white;padding:13px 20px;border-radius:12px;z-index:30}
+#assistant{padding:26px}.assistantintro h2{margin:13px 0 6px}#questionForm{margin:20px 0 12px}#question{flex:1}
+.result{display:block;text-align:left;width:100%;margin:10px 0;padding:17px}.result small{margin-top:6px}.result span{display:block;margin-top:9px;color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:1190px){:root{--rail:190px}.stat{padding:15px 12px;gap:9px;font-size:12px}#metrics,#insights{gap:11px}.lead{gap:9px;padding:13px 15px}.focus h2{font-size:19px}.distribution{padding:18px 16px}.focuscopy{padding-left:18px}#crumb{display:none}}
+@media(max-width:1000px){:root{--rail:0px}aside{display:none;width:215px;top:65px;box-shadow:6px 12px 30px #142a4633}.open aside{display:flex}#menu{display:flex}header{height:65px}.brand{height:56px}.lead{grid-template-columns:minmax(215px,2fr) minmax(135px,1.1fr) 85px 90px 20px}}
+@media(max-width:760px){#metrics,#insights{grid-template-columns:1fr 1fr}#insights{grid-template-columns:1fr}.focus{min-height:185px}.ring{width:115px}.distribution{display:flex;align-items:center;gap:15px}.chart{margin:0;flex:1}.lead{grid-template-columns:1fr 62px 80px;gap:8px}.opp{grid-row:2;grid-column:1/4;padding-left:45px}.lead.labels,.arrow{display:none}.fit svg{width:28px}.filters{gap:7px}.filters select{font-size:12px;padding:9px 6px}#drawer{padding:18px}.boardhead{padding:14px}.titlebar{flex-wrap:wrap}h1{font-size:26px}main{padding-top:18px}#subtitle{font-size:13px}.stat b{font-size:23px}}
+@media(max-width:540px){header{gap:5px}header button,header select{font-size:11px;padding:8px 7px}#ask{font-size:0;gap:0}.stat{gap:8px;padding:12px 9px}.stat .tile{width:32px;height:32px}.distribution{display:block}.chart{margin-top:8px}.identity .tile{display:none}.lead{grid-template-columns:1fr 35px 77px;padding:13px}.fit svg{display:none}.opp{padding:0}.focuscopy{width:67%}.focus h2{font-size:18px}#sky{width:40%}.focus p{font-size:11px}.filters{padding:0 12px 12px}.search{min-width:100%}.tabs button{padding:9px}#assistant{padding:15px}.boardhead{gap:6px;flex-wrap:wrap}.boardhead h2{font-size:15px}.overline{font-size:9px}}
+#interpretation{margin-bottom:12px}#questionForm{flex-wrap:wrap}#questionForm input{min-width:min(240px,100%)}#toast{max-width:90vw;width:max-content}
+
+.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.measures div{padding:12px;background:#eef6f8;color:#3a5767;border-radius:10px;font-size:12px}
+.measures b{display:block;color:#086b61;font-size:19px}
+</style>
+</head>
+<body>
+<aside id="sidebar">
+<div class="brand"><svg viewBox="0 0 36 36" width="33" height="33"><rect x="12" y="1" width="12" height="34" rx="4" fill="#88edce"/><rect x="1" y="12" width="34" height="12" rx="4" fill="#88edce"/><path d="M3 18h9l4-8 5 16 3-8h9" fill="none" stroke="#112b40" stroke-width="2.5" stroke-linejoin="round"/></svg>Wardline</div>
+<nav id="nav"></nav>
+<div class="railbottom">
+<div class="engine"><span id="indicator"></span><strong id="model">Checking model</strong><small id="modelnote">Qwen 2.5 · 3B</small></div>
+<div class="profile"><b>SS</b><div>Suraj Surve<small>Local workspace</small></div></div>
+</div>
+</aside>
+<div id="shell">
+<header><button id="menu" aria-label="Menu"></button><div id="crumb">Workspace</div>
+<div class="spacer"></div><button id="ask"></button><select id="origin" aria-label="Record source"><option value="">All records</option><option value="Live">Live only</option><option value="Sample">Samples only</option></select><button id="export"></button></header>
+<main>
+<div class="row titlebar"><div><h1 id="title">Overview</h1><div id="subtitle" class="muted"></div></div><button id="new" class="primary"></button></div>
+<details id="run" hidden><summary id="message"></summary><pre id="log"></pre></details>
+<div id="metrics"></div>
+<div id="insights"></div>
+<section id="board" class="card">
+<div class="row boardhead"><h2 id="listtitle">Priority hospitals</h2><span class="muted" id="count"></span><div class="spacer"></div><button id="viewall">View all →</button><button id="compare" hidden></button></div>
+<div class="filters" id="filters">
+<label class="search"><span id="magnifier"></span><input type="search" id="search" placeholder="Hospital, city or specialty" aria-label="Search hospitals"></label>
+<select id="stage" aria-label="Stage"><option value="">All stages</option><option>Drafted</option><option>Approved</option></select>
+<select id="min" aria-label="Minimum fit"><option value="0">Any score</option><option value="50">50+ fit</option><option value="75">75+ fit</option></select>
+<select id="sort" aria-label="Sort"><option value="score">Highest fit</option><option value="beds">Most beds</option><option value="due">Earliest due</option><option value="name">A–Z</option></select>
+</div>
+<div id="list"></div>
+</section>
+<section class="card" id="assistant" hidden>
+<div class="assistantintro"><span id="spark"></span><h2>Ask about your hospitals</h2><p class="muted">Search saved profiles by service, city, bed count or score. Choose a result to inspect the evidence.</p></div>
+<form id="questionForm"><input id="question" required maxlength="220" placeholder="Which hospitals have over 300 beds?" aria-label="Question"><button class="primary">Quick search</button><button id="interpret" type="button" hidden>Ask Qwen</button></form>
+<div id="interpretation" class="muted"></div><div id="examples"></div><div id="answer" aria-live="polite"></div>
+</section>
+<footer id="footer"></footer>
+</main></div>
+<dialog id="drawer"><div class="row"><span class="overline">Hospital profile</span><button data-close aria-label="Close">×</button></div><div id="detail"></div></dialog>
+<dialog id="comparison"><div class="row"><h2>Compare hospitals</h2><button data-close aria-label="Close">×</button></div><div id="comparebody"></div></dialog>
+<dialog id="research"><form id="form">
+<div class="line"><h2>New research</h2><button type="button" data-close aria-label="Close">×</button></div>
+<p>Search public profiles online. Qwen processes the text locally. Existing live leads are skipped.</p>
+<label>City<input required id="city" value="Mumbai" maxlength="50"></label>
+<label>Discovery<select id="method"><option value="directory">Hospital directories</option><option value="duck">DuckDuckGo + directories</option><option value="direct">Paste hospital profile URLs</option></select></label>
+<label hidden id="urlbox">Vaidam or HexaHealth · one URL per line<textarea id="urls" rows="5"></textarea></label>
+<label>New leads to collect<input id="limit" type="number" min="1" max="10" value="5" required></label>
+<div class="note" id="hint">Checking local model…</div>
+<button class="primary" id="start">Start research</button>
+</form></dialog>
+<dialog id="downloads"><div class="line"><h2>Export records</h2><button data-close aria-label="Close">×</button></div>
+<p>Download all records or keep samples out of your submission. Filters on the desk do not affect downloads.</p>
+<h3>Live leads only</h3><div class="actions"><a href="/export.csv?live">CRM · CSV ↓</a><a href="/export.json?live">Drafts &amp; history · JSON ↓</a></div>
+<h3>All leads including samples</h3><div class="actions"><a href="/export.csv">CRM · CSV ↓</a><a href="/export.json">Drafts &amp; history · JSON ↓</a></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script>window.sample=[{"id": 5, "history": [{"at": "2026-12-29T17:43:08+00:00", "action": "New", "snapshot": "https://www.vaidam.com/hospitals/fortis-hospital-mulund-mumbai"}, {"at": "2026-12-29T17:43:08+00:00", "action": "Researched", "snapshot": {"accreditation": "JCI", "leader": null, "contact": null, "news": null, "services": ["multi-organ transplants", "heart transplants", "Bone Marrow Transplant Unit"], "beds": 400, "insurance": null}}, {"at": "2026-12-29T17:43:08+00:00", "action": "Drafted", "snapshot": {"subject": "Bone Marrow Transplant Unit | A discharge review question", "body": "Hello Fortis Hospital, Mulund, Mumbai team,\n\nI saw Bone Marrow Transplant Unit listed in your hospital profile. When an admission needs several extensions, how does the billing team check for gaps between approved dates?\n\nOur proposed AI claims assistant would assemble the authorisation letters into a timeline, link each date to its source and flag any uncovered interval for review before discharge.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample Bone Marrow Transplant Unit claim and its supporting documents be useful for your team to review?"}}], "hospital": "Fortis Hospital, Mulund, Mumbai", "url": "https://www.vaidam.com/hospitals/fortis-hospital-mulund-mumbai", "text": "multi-organ transplants \u2022 heart transplants \u2022 Bone Marrow Transplant Unit \u2022 JCI \u2022 Number of beds 400", "city": "Mumbai", "origin": "Sample", "model": "qwen2.5:3b", "facts": {"accreditation": "JCI", "leader": null, "contact": null, "news": null, "services": ["multi-organ transplants", "heart transplants", "Bone Marrow Transplant Unit"], "beds": 400, "insurance": null}, "points": {"Capacity \u00b7 20 max": 20, "Clinical breadth \u00b7 20 max": 15, "Complex care \u00b7 25 max": 25, "Insurance or cashless services \u00b7 20 max": 0, "Accreditation \u00b7 15 max": 15}, "score": 75, "draft": {"subject": "Bone Marrow Transplant Unit | A discharge review question", "body": "Hello Fortis Hospital, Mulund, Mumbai team,\n\nI saw Bone Marrow Transplant Unit listed in your hospital profile. When an admission needs several extensions, how does the billing team check for gaps between approved dates?\n\nOur proposed AI claims assistant would assemble the authorisation letters into a timeline, link each date to its source and flag any uncovered interval for review before discharge.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample Bone Marrow Transplant Unit claim and its supporting documents be useful for your team to review?"}, "question": "When an admission needs several extensions, how does the billing team check for gaps between approved dates?", "status": "Drafted", "created": "2026-12-29T17:43:08+00:00", "updated": "2026-12-29T17:43:08+00:00", "due": "2027-01-02T17:43:08+00:00", "scoring_version": 2, "coverage": 43, "readiness": 40}, {"id": 4, "history": [{"at": "2026-12-29T17:43:08+00:00", "action": "New", "snapshot": "https://www.vaidam.com/hospitals/zynova-shalby-hospital"}, {"at": "2026-12-29T17:43:08+00:00", "action": "Researched", "snapshot": {"accreditation": "NABH", "leader": null, "contact": null, "news": null, "services": ["arthroscopy", "joint replacements"], "beds": 100, "insurance": null}}, {"at": "2026-12-29T17:43:08+00:00", "action": "Drafted", "snapshot": {"subject": "joint replacements | A discharge review question", "body": "Hello Zynova Shalby Hospital team,\n\nI saw joint replacements listed in your hospital profile. How do you distinguish the attachments needed for a day-case procedure from those required for joint replacements?\n\nWe could show an AI claims assistant comparing the planned procedure with the payer checklist. It would flag an absent implant invoice only when the procedure requires one, leaving the decision with your reviewer.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample joint replacements claim and its supporting documents be useful for your team to review?"}}], "hospital": "Zynova Shalby Hospital", "url": "https://www.vaidam.com/hospitals/zynova-shalby-hospital", "text": "arthroscopy \u2022 joint replacements \u2022 NABH \u2022 Number of beds 100", "city": "Mumbai", "origin": "Sample", "model": "qwen2.5:3b", "facts": {"accreditation": "NABH", "leader": null, "contact": null, "news": null, "services": ["arthroscopy", "joint replacements"], "beds": 100, "insurance": null}, "points": {"Capacity \u00b7 20 max": 15, "Clinical breadth \u00b7 20 max": 10, "Complex care \u00b7 25 max": 25, "Insurance or cashless services \u00b7 20 max": 0, "Accreditation \u00b7 15 max": 15}, "score": 65, "draft": {"subject": "joint replacements | A discharge review question", "body": "Hello Zynova Shalby Hospital team,\n\nI saw joint replacements listed in your hospital profile. How do you distinguish the attachments needed for a day-case procedure from those required for joint replacements?\n\nWe could show an AI claims assistant comparing the planned procedure with the payer checklist. It would flag an absent implant invoice only when the procedure requires one, leaving the decision with your reviewer.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample joint replacements claim and its supporting documents be useful for your team to review?"}, "question": "How do you distinguish the attachments needed for a day-case procedure from those required for joint replacements?", "status": "Drafted", "created": "2026-12-29T17:43:08+00:00", "updated": "2026-12-29T17:43:08+00:00", "due": "2027-01-02T17:43:08+00:00", "scoring_version": 2, "coverage": 43, "readiness": 40}, {"id": 3, "history": [{"at": "2026-12-29T17:43:08+00:00", "action": "New", "snapshot": "https://www.vaidam.com/hospitals/new-age-wockhardt-hospital"}, {"at": "2026-12-29T17:43:08+00:00", "action": "Researched", "snapshot": {"accreditation": null, "leader": null, "contact": null, "news": null, "services": ["Wockhardt Heart Institute", "Wockhardt Critical Care Institute", "Wockhardt Stroke Institute"], "beds": 350, "insurance": null}}, {"at": "2026-12-29T17:43:08+00:00", "action": "Drafted", "snapshot": {"subject": "Wockhardt Stroke Institute | A discharge review question", "body": "Hello Wockhardt Hospital, Mumbai team,\n\nI saw Wockhardt Stroke Institute listed in your hospital profile. When a discharge plan includes follow-up therapy, how does the reviewer check which visits the insurer has authorised?\n\nOur proposed AI assistant would compare the discharge summary with the approval letter and flag any difference in the number of covered sessions for a claims reviewer.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample Wockhardt Stroke Institute claim and its supporting documents be useful for your team to review?"}}], "hospital": "Wockhardt Hospital, Mumbai", "url": "https://www.vaidam.com/hospitals/new-age-wockhardt-hospital", "text": "Wockhardt Heart Institute \u2022 Wockhardt Critical Care Institute \u2022 Wockhardt Stroke Institute \u2022 Number of beds 350", "city": "Mumbai", "origin": "Sample", "model": "qwen2.5:3b", "facts": {"accreditation": null, "leader": null, "contact": null, "news": null, "services": ["Wockhardt Heart Institute", "Wockhardt Critical Care Institute", "Wockhardt Stroke Institute"], "beds": 350, "insurance": null}, "points": {"Capacity \u00b7 20 max": 20, "Clinical breadth \u00b7 20 max": 15, "Complex care \u00b7 25 max": 25, "Insurance or cashless services \u00b7 20 max": 0, "Accreditation \u00b7 15 max": 0}, "score": 60, "draft": {"subject": "Wockhardt Stroke Institute | A discharge review question", "body": "Hello Wockhardt Hospital, Mumbai team,\n\nI saw Wockhardt Stroke Institute listed in your hospital profile. When a discharge plan includes follow-up therapy, how does the reviewer check which visits the insurer has authorised?\n\nOur proposed AI assistant would compare the discharge summary with the approval letter and flag any difference in the number of covered sessions for a claims reviewer.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample Wockhardt Stroke Institute claim and its supporting documents be useful for your team to review?"}, "question": "When a discharge plan includes follow-up therapy, how does the reviewer check which visits the insurer has authorised?", "status": "Drafted", "created": "2026-12-29T17:43:08+00:00", "updated": "2026-12-29T17:43:08+00:00", "due": "2027-01-02T17:43:08+00:00", "scoring_version": 2, "coverage": 29, "readiness": 40}, {"id": 2, "history": [{"at": "2026-12-29T17:43:08+00:00", "action": "New", "snapshot": "https://www.vaidam.com/hospitals/nanavati-super-specialty-hospital-mumbai"}, {"at": "2026-12-29T17:43:08+00:00", "action": "Researched", "snapshot": {"accreditation": "NABH", "leader": null, "contact": null, "news": null, "services": ["Bariatric Surgery", "Gastro-Intestinal Surgery"], "beds": 350, "insurance": null}}, {"at": "2026-12-29T17:43:08+00:00", "action": "Drafted", "snapshot": {"subject": "Bariatric Surgery | A discharge review question", "body": "Hello Nanavati Super Specialty Hospital, Mumbai team,\n\nI saw Bariatric Surgery listed in your hospital profile. If the procedure description changes after preauthorisation, how does the insurance desk decide whether the approval needs amending?\n\nWe could demonstrate an AI claims check that highlights differences between the approved procedure and the final operative summary. Your team would decide whether to request an amendment before discharge.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample Bariatric Surgery claim and its supporting documents be useful for your team to review?"}}], "hospital": "Nanavati Super Specialty Hospital, Mumbai", "url": "https://www.vaidam.com/hospitals/nanavati-super-specialty-hospital-mumbai", "text": "Bariatric Surgery \u2022 Gastro-Intestinal Surgery \u2022 NABH \u2022 Number of beds 350", "city": "Mumbai", "origin": "Sample", "model": "qwen2.5:3b", "facts": {"accreditation": "NABH", "leader": null, "contact": null, "news": null, "services": ["Bariatric Surgery", "Gastro-Intestinal Surgery"], "beds": 350, "insurance": null}, "points": {"Capacity \u00b7 20 max": 20, "Clinical breadth \u00b7 20 max": 10, "Complex care \u00b7 25 max": 25, "Insurance or cashless services \u00b7 20 max": 0, "Accreditation \u00b7 15 max": 15}, "score": 70, "draft": {"subject": "Bariatric Surgery | A discharge review question", "body": "Hello Nanavati Super Specialty Hospital, Mumbai team,\n\nI saw Bariatric Surgery listed in your hospital profile. If the procedure description changes after preauthorisation, how does the insurance desk decide whether the approval needs amending?\n\nWe could demonstrate an AI claims check that highlights differences between the approved procedure and the final operative summary. Your team would decide whether to request an amendment before discharge.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample Bariatric Surgery claim and its supporting documents be useful for your team to review?"}, "question": "If the procedure description changes after preauthorisation, how does the insurance desk decide whether the approval needs amending?", "status": "Drafted", "created": "2026-12-29T17:43:08+00:00", "updated": "2026-12-29T17:43:08+00:00", "due": "2027-01-02T17:43:08+00:00", "scoring_version": 2, "coverage": 43, "readiness": 40}, {"id": 1, "history": [{"at": "2026-12-29T17:43:08+00:00", "action": "New", "snapshot": "https://www.vaidam.com/hospitals/kokilaben-dhirubhai-ambani-hospital-mumbai"}, {"at": "2026-12-29T17:43:08+00:00", "action": "Researched", "snapshot": {"accreditation": "JCI", "leader": null, "contact": null, "news": null, "services": ["neurosurgery", "cardiac surgery", "oncology"], "beds": 750, "insurance": null}}, {"at": "2026-12-29T17:43:08+00:00", "action": "Drafted", "snapshot": {"subject": "neurosurgery | A discharge review question", "body": "Hello Kokilaben Dhirubhai Ambani Hospital, Mumbai team,\n\nI saw neurosurgery listed in your hospital profile. When an implant is billed, who checks that its identifier matches the operative note before discharge?\n\nAn AI claims assistant could compare the implant sticker, theatre note and bill, then show the reviewer any mismatched identifiers alongside the source lines.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample neurosurgery claim and its supporting documents be useful for your team to review?"}}], "hospital": "Kokilaben Dhirubhai Ambani Hospital, Mumbai", "url": "https://www.vaidam.com/hospitals/kokilaben-dhirubhai-ambani-hospital-mumbai", "text": "neurosurgery \u2022 cardiac surgery \u2022 oncology \u2022 JCI \u2022 Number of beds 750", "city": "Mumbai", "origin": "Sample", "model": "qwen2.5:3b", "facts": {"accreditation": "JCI", "leader": null, "contact": null, "news": null, "services": ["neurosurgery", "cardiac surgery", "oncology"], "beds": 750, "insurance": null}, "points": {"Capacity \u00b7 20 max": 20, "Clinical breadth \u00b7 20 max": 15, "Complex care \u00b7 25 max": 25, "Insurance or cashless services \u00b7 20 max": 0, "Accreditation \u00b7 15 max": 15}, "score": 75, "draft": {"subject": "neurosurgery | A discharge review question", "body": "Hello Kokilaben Dhirubhai Ambani Hospital, Mumbai team,\n\nI saw neurosurgery listed in your hospital profile. When an implant is billed, who checks that its identifier matches the operative note before discharge?\n\nAn AI claims assistant could compare the implant sticker, theatre note and bill, then show the reviewer any mismatched identifiers alongside the source lines.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve", "follow_up": "Would a sample neurosurgery claim and its supporting documents be useful for your team to review?"}, "question": "When an implant is billed, who checks that its identifier matches the operative note before discharge?", "status": "Drafted", "created": "2026-12-29T17:43:08+00:00", "updated": "2026-12-29T17:43:08+00:00", "due": "2027-01-02T17:43:08+00:00", "scoring_version": 2, "coverage": 43, "readiness": 40}];</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const offline=location.protocol==='file:';
+const date=s=>new Date(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+let rows=[],selected=null,tab='Draft',follow=false,dirty=false,timer,busy=false,view='Overview',chosen=new Set();
+let memory=offline?window.sample:[];
+if(offline){try{memory=JSON.parse(localStorage.getItem('wardline-v3')||'null')||memory}catch{}}
+const glyphs={
+ Overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ Hospitals:'M2 21h20M5 21V4h14v17M12 7v5M9.5 9.5h5M10 21v-5h4v5',
+ Outreach:'M3 5h18v14H3zM3 6l9 7 9-7',
+ 'Follow-ups':'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',
+ Assistant:'M10 3L8 10 2 12l6 2 2 7 2-7 6-2-6-2zM19 2v6M16 5h6M19 16v5M16.5 18.5h5',
+ Export:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+ plus:'M12 5v14M5 12h14',menu:'M3 6h18M3 12h18M3 18h18',
+ target:'M20 12a8 8 0 1 1-8-8M16 12a4 4 0 1 1-4-4M12 12l9-9m-4 0v4h4',
+ check:'M4 13l5 5L20 6',right:'M9 6l6 6-6 6',pin:'M19 10q0 5-7 11-7-6-7-11a7 7 0 0 1 14 0M14 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+};
+const icon=(name,size=18)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[name]+'"/></svg>';
+const pages=['Overview','Hospitals','Outreach','Follow-ups','Assistant'];
+const subtitles=['Your hospital pipeline and next steps.','Research, filter and compare hospital profiles.','Review personalized drafts before approval.','Review reminders four days after drafting.','Explore the evidence in your saved records.'];
+const bind=(selector,fn)=>document.querySelectorAll(selector).forEach(fn);
+const scope=()=>rows.filter(r=>!$('origin').value||r.origin===$('origin').value);
+const byFit=(a,b)=>b.score-a.score||(b.facts.beds||0)-(a.facts.beds||0);
+const dueNow=r=>Date.parse(r.due)<=Date.now();
+function opportunity(r){
+ if(r.draft_source==='Service-specific rules' && r.draft.subject.includes('| Reviewing ')){
+  const topic=r.draft.subject.split('| Reviewing ')[1];if(topic)return topic[0].toUpperCase()+topic.slice(1);
+ }
+ const services=r.facts.services.join(' ').toLowerCase();
+ for(const [match,label] of [[/transplant/,'Authorization timeline'],[/neurosurg|cardiac surgery/,'Implant reconciliation'],[/bariatric/,'Procedure authorization'],[/stroke|critical care/,'Discharge coordination'],[/arthroscop|joint replacement/,'Attachment checks'],[/oncol|cancer/,'Cycle approvals'],[/cardi|heart/,'Cardiac billing']]){
+  if(match.test(services))return label;
+ }
+ return 'Claims documentation';
+}
+function landscape(){
+ const windows=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#glass)"/>';
+ return '<svg id="sky" viewBox="0 0 330 190" aria-hidden="true"><defs><pattern id="glass" width="14" height="14" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="9" height="8" rx="1" fill="#638baf"/></pattern></defs>'+
+ '<circle cx="222" cy="94" r="86" fill="#b6e5ef"/><circle cx="260" cy="43" r="21" fill="#fff3bf"/><path fill="#c1dce8" d="M0 168L30 132h38V99h27v23h20V76h44v50h85V80h24v33h14V56h26v75h22v59H0Z"/>'+
+ '<path fill="#98bfd6" d="M83 165V86l28-15h80v96zm103-108 54 14v100h-54z"/><path fill="#f7fcff" d="M111 72h74v94h-74zm37-35h73v130h-73z"/><path fill="#86aeca" d="M221 37l25 18v113h-25z"/>'+
+ '<path fill="#1d6384" d="M144 34h79v6h-79zm79 0 26 18v6l-26-18zM106 69h42v6h-42z"/><path fill="#109883" d="M180 46h9v25h-9zM172 54h25v9h-25z"/>'+
+ windows(114,83,32,70)+windows(155,78,60,50)+windows(224,68,20,62)+
+ '<path fill="#fcffff" d="M80 126h99v41H80zm117-20h85v61h-85z"/><path fill="#6c9dbc" d="M282 106l16 11v51h-16z"/>'+windows(84,129,67,26)+windows(210,111,64,40)+
+ '<path fill="#255879" d="M154 135h53v34h-53z"/><path fill="#64bfd0" d="M161 139h16v29h-16zm20 0h16v29h-16z"/><path fill="#0b887f" d="M145 127h71v9h-71z"/>'+
+ '<path fill="#9bd6c9" d="M0 187Q23 148 123 164T330 151v39H0Z"/><path d="M171 166h26l36 24h-88z" fill="#fcffff"/>'+
+ [54,76,115,268,300,321].map((x,i)=>'<g transform="translate('+x+' '+(147+i%3*7)+')"><ellipse rx="12" ry="'+(i%2?15:23)+'" fill="'+(i%2?'#46ad91':'#148975')+'"/><path d="M0 20V-4m0 7 5-6" stroke="#25675f" stroke-width="2"/></g>').join('')+'</svg>';
+}
+function toast(text){
+ ($('drawer').open?$('drawer'):$('research').open?$('research'):document.body).appendChild($('toast'));$('toast').textContent=text;$('toast').hidden=false;clearTimeout(timer);
+ timer=setTimeout(()=>$('toast').hidden=true,4400);
+}
+async function api(path,data){
+ const res=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+ const result=await res.json();if(!res.ok)throw Error(result.error);return result;
+}
+function canLeave(){if(dirty&&!confirm('Discard unsaved changes?'))return false;dirty=false;return true}
+function navigate(dest){
+ view=dest;follow=view==='Follow-ups';chosen.clear();$('stage').value=view==='Outreach'?'Drafted':'';
+ $('sort').value=follow?'due':'score';$('min').value='0';$('search').value='';
+ document.body.classList.remove('open');draw();
+}
+function draw(){
+ const subset=scope(), ranked=subset.slice().sort(byFit),pending=ranked.filter(r=>r.status==='Drafted');
+ const home=view==='Overview',assistant=view==='Assistant';
+ $('nav').innerHTML=pages.map((v,i)=>(i===0?'<div class="overline">Workspace</div>':i===4?'<div class="overline">Intelligence</div>':'')+
+ '<button data-page="'+v+'" class="'+(v===view?'active':'')+'">'+icon(v)+v+(i===2?'<small>'+pending.length+'</small>':'')+'</button>').join('');
+ $('crumb').innerHTML='Workspace <span>/</span> <b>'+view+'</b>';
+ $('title').textContent=view==='Overview'?'Pipeline overview':view;
+ $('subtitle').textContent=subtitles[pages.indexOf(view)];
+ $('assistant').hidden=!assistant;$('board').hidden=assistant;$('metrics').hidden=!home;$('insights').hidden=!home;
+ $('footer').textContent=(offline?'Offline preview · Sample edits stay in this browser. Run start.sh for live research.':'Local workspace · Approvals do not send emails.')+' Verify sources and recipients before outreach.';
+ if(home){
+  const high=ranked.filter(r=>r.score>=75).length,mid=ranked.filter(r=>r.score>=50&&r.score<75).length,low=ranked.length-high-mid;
+  $('metrics').innerHTML=[['Hospitals',subset.length,'Hospitals'],['High fit',high,'target'],['Drafts to review',pending.length,'Outreach'],['Reviews due',ranked.filter(dueNow).length,'Follow-ups']].map(([name,n,g],i)=>
+   '<button class="card stat" data-stat="'+i+'"><span class="tile">'+icon(g,21)+'</span><span>'+name+'<b>'+n+'</b></span></button>').join('');
+  const top=pending[0];
+  $('insights').innerHTML='<div class="focus card">'+landscape()+'<div class="focuscopy"><div class="overline">'+icon('Assistant',16)+' '+(top?'Next for review · '+top.origin:'Research queue')+'</div><h2>'+esc(top?top.hospital:'No pending drafts')+'</h2><p>'+esc(top?opportunity(top)+' · '+top.score+'/100 fit':'Start research to build your pipeline.')+'</p>'+(top?'<button class="primary" data-lead="'+top.id+'">Review draft →</button>':'<button data-page="Hospitals">View hospitals →</button>')+'</div></div>'+
+  '<div class="card distribution"><h2>Lead fit</h2><div class="chart"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" stroke="#ebeff4"/>'+
+  [high,mid,low].map((num,i)=>'<circle cx="50" cy="50" r="41" pathLength="100" stroke="'+['#128676','#6681de','#bbcae1'][i]+'" stroke-dasharray="'+Math.max(0,100*num/(ranked.length||1)-1)+' 100" stroke-dashoffset="'+(-100*[0,high,high+mid][i]/(ranked.length||1))+'"/>').join('')+'</svg><div><b>'+ranked.length+'</b>leads</div></div><div class="legend">'+['High · 75+','Medium · 50–74','Low · 0–49'].map((x,i)=>'<div><i></i>'+x+'<b>'+[high,mid,low][i]+'</b></div>').join('')+'</div></div></div>';
+  bind('[data-stat]',b=>b.onclick=()=>{const i=+b.dataset.stat;navigate(['Hospitals','Hospitals','Outreach','Follow-ups'][i]);if(i===1){$('min').value='75';draw()}});
+ }else $('insights').innerHTML='';
+ bind('[data-page]',b=>b.onclick=()=>navigate(b.dataset.page));
+ if(assistant){answer();return}
+ $('listtitle').textContent=home?'Priority hospitals':follow?'Reminder schedule':view==='Outreach'?'Outreach queue':'Hospital directory';
+ $('viewall').hidden=!home;$('filters').hidden=home;$('compare').hidden=view!=='Hospitals';
+ const q=$('search').value.toLowerCase().trim();
+ const visible=ranked.filter(r=>r.score>=+$('min').value&&(!$('stage').value||r.status===$('stage').value)&&
+  [r.hospital,r.city,...r.facts.services,r.facts.accreditation,opportunity(r)].join(' ').toLowerCase().includes(q));
+ const sorter={score:byFit,beds:(a,b)=>b.facts.beds-a.facts.beds,due:(a,b)=>a.due.localeCompare(b.due),name:(a,b)=>a.hospital.localeCompare(b.hospital)};
+ visible.sort(sorter[$('sort').value]);$('count').textContent=visible.length;
+ const shown=home?visible.slice(0,5):visible;
+ $('list').innerHTML=shown.length?'<div class="lead labels"><span>Hospital</span><span>'+(follow?'Review date':'Opportunity')+'</span><span>Fit score</span><span>Stage</span><span></span></div>'+shown.map((r,i)=>
+ '<div class="lead"><div class="identity">'+(view==='Hospitals'?'<input type="checkbox" data-pick="'+r.id+'" aria-label="Compare '+esc(r.hospital)+'" '+(chosen.has(r.id)?'checked':'')+'>':'')+
+ '<span class="tile tint'+(i%4)+'">'+icon('Hospitals',19)+'</span><button data-lead="'+r.id+'"><b>'+esc(r.hospital)+'</b><small>'+esc(r.city)+' · '+r.origin+(r.facts.beds?' · '+r.facts.beds+' beds':'')+(r.coverage!=null?' · '+r.coverage+'% evidence':'')+'</small></button></div>'+
+ '<span class="opp">'+esc(follow?(dueNow(r)?'Due · ':'')+date(r.due):opportunity(r))+'</span>'+
+ '<span class="fit '+(r.score>=75?'high':r.score>=50?'medium':'low')+'">'+r.score+'<svg width="50" height="5"><rect rx="2" width="50" height="5" fill="#e9eef5"/><rect rx="2" width="'+r.score/2+'" height="5" fill="currentColor"/></svg></span>'+
+ '<span class="badge '+(r.status==='Approved'?'approved':'')+'">'+r.status+'</span><button data-lead="'+r.id+'" class="arrow" aria-label="Review '+esc(r.hospital)+'">'+icon('right',16)+'</button></div>').join(''):'<div class="empty">No matching leads. Check your filters or start a new search.</div>';
+ const update=()=>{$('compare').textContent='Compare ('+chosen.size+'/3)';$('compare').disabled=chosen.size<2};update();
+ bind('[data-pick]',b=>b.onchange=()=>{if(b.checked&&chosen.size===3){b.checked=false;toast('Choose up to three hospitals');return}if(b.checked)chosen.add(+b.dataset.pick);else chosen.delete(+b.dataset.pick);update()});
+ linkLeads();
+}
+function linkLeads(){
+ bind('[data-lead]',b=>b.onclick=()=>{
+  selected=+b.dataset.lead;
+  tab=b.dataset.tabopen||'Draft';
+  if($('comparison').open)$('comparison').close();
+  render(rows.find(r=>r.id===selected));$('drawer').showModal();$('drawer').scrollTop=0;
+ });
+}
+$('compare').onclick=()=>{
+ const picks=rows.filter(r=>chosen.has(r.id)).sort(byFit);
+ const fields=[['Lead fit',r=>r.score+'/100'],['Evidence coverage',r=>(r.coverage??'—')+'%'],['Outreach readiness',r=>(r.readiness??'—')+'/100'],['Insurance evidence',r=>r.facts.insurance],['Source',r=>r.city+' · '+r.origin],['Beds',r=>r.facts.beds],['Accreditation',r=>r.facts.accreditation],['Services',r=>r.facts.services.join(', ')],['Potential use',opportunity],['Discovery question',r=>r.question],['Leadership',r=>r.facts.leader],['Office email',r=>r.facts.contact],['Stage',r=>r.status]];
+ $('comparebody').innerHTML='<table><thead><tr><th>Hospital</th>'+picks.map(r=>'<th><button data-lead="'+r.id+'" data-tabopen="Evidence">'+esc(r.hospital)+' ↗</button></th>').join('')+'</tr></thead><tbody>'+
+ fields.map(([label,value])=>'<tr><th>'+label+'</th>'+picks.map(r=>'<td>'+esc(value(r)??'Unknown')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ linkLeads();$('comparison').showModal();
+};
+function queryRecords(q,records){
+ let s=q.trim().toLowerCase(), result=records.slice().sort(byFit);
+ const restrict=fn=>result=result.filter(fn);
+ if(/\b(approved|drafted|pending|unapproved)\b/.test(s))restrict(r=>r.status===(/\bapproved\b/.test(s)?'Approved':'Drafted'));
+ if(/\b(due|overdue)\b/.test(s))restrict(dueNow);
+ if(/\bhigh (fit|priority)\b/.test(s))restrict(r=>r.score>=75);
+ if(/email|contact/.test(s))restrict(r=>r.facts.contact);
+ if(/leadership|director/.test(s))restrict(r=>r.facts.leader);
+ if(/expanding|expansion|news/.test(s))restrict(r=>r.facts.news&&(!/expan/.test(s)||/expan/i.test(r.facts.news)));
+ const limit=s.match(/\btop\s+(\d+)/);
+ s=s.replace(/\btop\s+\d+/,'');
+ const number=s.match(/(at least|more than|over|above|under|below|less than|>=|>|<)?\s*(\d+)(\+)?\s*(beds?|fit|points?)?/);
+ if(number){
+  const [,op,n,plus,unit]=number;
+  const beds=unit?.startsWith('bed')||/beds?/.test(s)&&!unit;
+  restrict(r=>{const x=beds?r.facts.beds:r.score;return x!=null&&(plus||op==='at least'||op==='>='?x>=+n:/under|below|less than|</.test(op)?x<+n:op?x>+n:x===+n)});
+ }
+ const stop=new Set('the and for all find show about list which hospitals hospital have has with their from this that leads most who what how many why did does are can you score scores scored fit bed beds points above under over below least than more less top ranked best high priority approved drafted pending unapproved due overdue follow ups today email contact public office leadership director expanding expansion news city show give need review rank highest compare'.split(' '));
+ const terms=(s.match(/[a-z]{3,}/g)||[]).filter(t=>!stop.has(t));
+ for(const term of terms)restrict(r=>{
+  const text=[r.hospital,r.city,...r.facts.services,r.facts.accreditation,opportunity(r),r.origin].join(' ').toLowerCase();
+  return /^(cardiology|cardiac|heart)$/.test(term)?/cardio|cardiac|heart/.test(text):text.includes(term);
+ });
+ if(/follow|due/.test(s))result.sort((a,b)=>a.due.localeCompare(b.due));
+ return limit?result.slice(0,+limit[1]):result;
+}
+let queryToken=0;
+function answer(ids=null,description=''){
+ queryToken++;
+ $('interpretation').textContent=description;
+ const q=$('question').value;
+ const matches=ids?ids.map(id=>scope().find(r=>r.id===id)).filter(Boolean):queryRecords(q,scope());
+ $('answer').innerHTML='<h3>'+matches.length+' matching records</h3>'+matches.map(r=>
+ '<button class="result" data-lead="'+r.id+'" data-tabopen="Evidence"><b>'+esc(r.hospital)+' ↗</b><small>'+esc(r.city)+' · '+r.origin+' · '+(r.facts.beds??'Unknown')+' beds · '+r.score+'/100 · '+r.status+'</small><span>'+esc(r.facts.services.join(' · '))+'</span><small>'+esc(Object.entries(r.points).filter(x=>x[1]).map(([k,v])=>k+' +'+v).join('  •  '))+'</small></button>').join('')+
+ (!matches.length?'<p>No saved records match. Try a shorter search or check the source filter.</p>':'');
+ linkLeads();
+}
+$('interpret').onclick=async()=>{
+ const text=$('question').value.trim();
+ if(!text){$('question').focus();return}
+ const token=++queryToken;
+ $('interpret').disabled=true;
+ $('interpretation').textContent='Qwen is reading your question…';
+ try{
+  const {ids,filters}=await api('query',{question:text,origin:$('origin').value});
+  if(token!==queryToken)return;
+  const summary=Object.entries(filters).filter(([key,v])=>v!=null&&v!==false&&v!==0).map(([key,v])=>key.replaceAll('_',' ')+' '+v).join(' · ');
+  answer(ids,'Applied filters · '+summary);
+ }catch(err){if(token===queryToken)$('interpretation').textContent=err.message}
+ finally{$('interpret').disabled=false}
+};
+$('questionForm').onsubmit=e=>{e.preventDefault();answer()};
+$('examples').innerHTML=['Over 300 beds','High fit in Mumbai','Cardiology','Why did Fortis score 75?','Follow-ups due'].map(q=>'<button data-query="'+q+'">'+q+'</button>').join('');
+bind('[data-query]',b=>b.onclick=()=>{$('question').value=b.dataset.query;answer()});
+$('viewall').onclick=()=>navigate('Hospitals');
+$('menu').innerHTML=icon('menu');$('menu').onclick=()=>document.body.classList.toggle('open');
+$('ask').innerHTML=icon('Assistant')+' Ask Wardline';$('ask').onclick=()=>navigate('Assistant');
+$('export').innerHTML=icon('Export')+' Export';$('new').innerHTML=icon('plus')+' New research';
+$('spark').innerHTML=icon('Assistant',30);$('magnifier').innerHTML=icon('search');
+$('drawer').oncancel=e=>{if(!canLeave())e.preventDefault()};
+$('drawer').onclose=()=>{dirty=false;selected=null;draw()};
+for(const id of ['search','origin','stage','min','sort'])$(id).oninput=()=>{if(id==='origin')chosen.clear();draw()};
+bind('[data-close]',b=>b.onclick=()=>{if(canLeave())b.closest('dialog').close()});
+function render(r){
+ const el=$('detail');
+ if(!r){el.textContent='Select a hospital to review its source and draft.';return}
+ const approved=r.status==='Approved', ro=approved?' readonly':'', d=r.draft;
+ const field=(k,v)=>'<div class="line datum"><span>'+esc(k)+'</span><b>'+esc(v??'Unknown')+'</b></div>';
+ const anchor=r.facts.services.find(s=>d.subject.includes(s)&&d.body.includes(s));
+ const text=esc(r.text),excerpt=anchor?text.replace(esc(anchor),'<mark>'+esc(anchor)+'</mark>'):text;
+ const measures=r.coverage==null?'':'<div class="measures">'+[['Business fit',r.score+'/100'],['Evidence coverage',r.coverage+'%'],['Outreach readiness',r.readiness+'/100']].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')+'</div>';
+ const head='<h2>'+esc(r.hospital)+'</h2><div class="sub"><span class="badge '+(approved?'approved':'')+'">'+r.status+'</span>'+esc(r.origin)+' · '+esc(r.model)+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">View source ↗</a></div>'+
+ measures+'<div class="tags">'+r.facts.services.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>'+
+ '<div class="tabs">'+['Draft','Evidence','History'].map(x=>'<button data-tab="'+x+'" class="'+(tab===x?'current':'')+'">'+x+'</button>').join('')+'</div>';
+ let content='';
+ if(tab==='Evidence'){
+  content='<details class="datum"><summary>How are these scores calculated?</summary><p>Fit uses capacity, clinical breadth, complex care, insurance evidence and accreditation. Missing evidence earns zero. Coverage counts the seven populated fields, including services. It does not measure factual accuracy. Readiness awards 20 for services, 20 for a draft, 15 for leadership, 30 for an office email and 15 for approval.</p></details><div class="note"><b>Potential use · '+esc(opportunity(r))+'</b><p>'+esc(r.question)+'</p></div><h3>Source '+(r.origin==='Sample'?'terms · 29 Dec 2026':'excerpt')+'</h3><div class="note">'+excerpt+'</div>'+field('Beds',r.facts.beds)+field('Accreditation',r.facts.accreditation)+field('Insurance',r.facts.insurance)+field('Leadership',r.facts.leader)+field('Office contact',r.facts.contact)+field('Dated news',r.facts.news)+'<h3>Lead fit · '+r.score+' / 100</h3>'+Object.entries(r.points).map(([k,v])=>field(k,'+'+v)).join('');
+ }else if(tab==='History'){
+  content=r.history.slice().reverse().map(e=>'<details class="datum"><summary>'+esc(e.action)+' · '+esc(new Date(e.at).toLocaleString())+'</summary><pre>'+esc(JSON.stringify(e.snapshot,null,2))+'</pre></details>').join('');
+ }else{
+  const followup='<label class="field">Day 4 · '+date(r.due)+'<textarea id="follow_up" rows="3"'+ro+'>'+esc(d.follow_up)+'</textarea></label><p class="sub">Review only if the initial email was sent and remains unanswered.</p>';
+  content=(r.facts.contact?'':'<p class="sub">No verified office email. Check the recipient before using this draft.</p>')+(r.draft_source?'<small>'+esc(r.draft_source)+'</small>':'')+(follow?followup:'')+'<label class="field">Subject<input id="subject" maxlength="130" value="'+esc(d.subject)+'"'+ro+'></label>'+
+  '<label class="field"><span id="wordcount"></span>Message<textarea id="body" rows="10"'+ro+'>'+esc(d.body)+'</textarea></label>'+
+  (follow?'':followup)+'<div class="line bottom"><button id="copy">Copy email</button><div class="actions">'+(approved?'<button data-action="Reopen">Reopen draft</button>':'<button data-action="Save">Save edits</button><button class="primary" data-action="Approve">Approve draft ✓</button>')+'</div></div>';
+ }
+ el.innerHTML=head+content;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(canLeave()){tab=b.dataset.tab;render(r)}});
+ if(tab!=='Draft')return;
+ const words=()=>$('body').value.trim().split(/\s+/).filter(Boolean).length;
+ const count=()=>$('wordcount').textContent=words()+' / 149 words';count();
+ for(const id of ['subject','body','follow_up'])$(id).oninput=()=>{dirty=true;count()};
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('subject').value+'\n\n'+$('body').value);toast('Email copied')}catch{toast('Select the text and copy it manually.')}};
+ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{
+  const draft=Object.fromEntries(['subject','body','follow_up'].map(k=>[k,$(k).value.trim()]));
+  const action=b.dataset.action;
+  try{
+   if(offline){
+    if(!words()||words()>149||!draft.follow_up||!r.facts.services.some(s=>draft.subject.includes(s)&&draft.body.includes(s))||!/\bAI\b/.test(draft.body)||!/claim|discharge/i.test(draft.body))throw Error('Keep a verified service in both fields, AI and claims or discharge, a follow-up and 1–149 words.');
+    r.draft=draft;r.status=action==='Approve'?'Approved':'Drafted';
+    r.readiness=40+(r.facts.leader?15:0)+(r.facts.contact?30:0)+(r.status==='Approved'?15:0);r.history.push({action,at:new Date().toISOString(),snapshot:draft});
+    try{localStorage.setItem('wardline-v3',JSON.stringify(memory))}catch{$('footer').textContent='Browser storage unavailable. Export JSON before closing.'}
+   }else await api('change',{id:r.id,action,draft,revision:r.history.length});
+   dirty=false;await refresh();render(rows.find(row=>row.id===selected));toast(action==='Approve'?'Approved locally. No email sent.':'Changes saved');
+  }catch(e){toast(e.message)}
+ });
+}
+async function refresh(){
+ try{
+  const result=offline?{rows:memory,job:{busy:false,log:[]}}:await api('state');
+  rows=result.rows;const job=result.job;busy=job.busy;
+  if(!offline){
+   $('run').hidden=!job.log.length&&!busy;$('message').textContent=job.message;
+   $('log').textContent=job.log.join('\n');$('new').disabled=busy;
+  }
+  if(!dirty)draw();
+  clearTimeout(window.poll);if(busy)window.poll=setTimeout(refresh,2500);
+ }catch(e){toast('Connection lost. Restart Wardline and refresh.')}
+}
+$('method').onchange=()=>$('urlbox').hidden=$('method').value!=='direct';
+async function model(){
+ if(offline){$('model').textContent='Offline preview';$('modelnote').textContent='5 sample hospitals';return}
+ try{
+ const m=await api('model');
+ $('model').textContent=m.ready?'● Qwen 2.5 · Local':'○ Ollama offline';
+ $('hint').textContent=m.ready?'Qwen 2.5 · 3B ready. Research can take several minutes.':'Start Ollama and install qwen2.5:3b. Reopen this window to check again.';
+ $('interpret').hidden=!m.ready;$('start').disabled=!m.ready;$('indicator').classList.toggle('ready',m.ready);
+ }catch{toast('Could not check Ollama')}
+}
+$('new').onclick=()=>{if(canLeave()){$('research').showModal();model()}};
+$('form').onsubmit=async e=>{
+ e.preventDefault();
+ try{await api('research',Object.fromEntries(['city','method','limit','urls'].map(k=>[k,$(k).value])));
+ $('research').close();$('origin').value='Live';$('stage').value='';$('min').value=0;$('search').value='';navigate('Hospitals');refresh();
+ }catch(e){$('hint').textContent=e.message}
+};
+$('export').onclick=()=>$('downloads').showModal();
+if(offline){
+ $('new').hidden=true;$('export').textContent='Export JSON ↓';
+ $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(memory,null,2)],{type:'application/json'}));a.download='sample-drafts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+ $('origin').value='Sample';$('origin').disabled=true;
+}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+model();refresh();
+</script></body></html>

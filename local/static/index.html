@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wardline · Hospital intelligence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar">
+<div class="brand"><svg viewBox="0 0 36 36" width="33" height="33"><rect x="12" y="1" width="12" height="34" rx="4" fill="#88edce"/><rect x="1" y="12" width="34" height="12" rx="4" fill="#88edce"/><path d="M3 18h9l4-8 5 16 3-8h9" fill="none" stroke="#112b40" stroke-width="2.5" stroke-linejoin="round"/></svg>Wardline</div>
+<nav id="nav"></nav>
+<div class="railbottom">
+<div class="engine"><span id="indicator"></span><strong id="model">Checking model</strong><small id="modelnote">Qwen 2.5 · 3B</small></div>
+<div class="profile"><b>SS</b><div>Suraj Surve<small>Local workspace</small></div></div>
+</div>
+</aside>
+<div id="shell">
+<header><button id="menu" aria-label="Menu"></button><div id="crumb">Workspace</div>
+<div class="spacer"></div><button id="ask"></button><select id="origin" aria-label="Record source"><option value="">All records</option><option value="Live">Live only</option><option value="Sample">Samples only</option></select><button id="export"></button></header>
+<main>
+<div class="row titlebar"><div><h1 id="title">Overview</h1><div id="subtitle" class="muted"></div></div><button id="new" class="primary"></button></div>
+<details id="run" hidden><summary id="message"></summary><pre id="log"></pre></details>
+<div id="metrics"></div>
+<div id="insights"></div>
+<section id="board" class="card">
+<div class="row boardhead"><h2 id="listtitle">Priority hospitals</h2><span class="muted" id="count"></span><div class="spacer"></div><button id="viewall">View all →</button><button id="compare" hidden></button></div>
+<div class="filters" id="filters">
+<label class="search"><span id="magnifier"></span><input type="search" id="search" placeholder="Hospital, city or specialty" aria-label="Search hospitals"></label>
+<select id="stage" aria-label="Stage"><option value="">All stages</option><option>Drafted</option><option>Approved</option></select>
+<select id="min" aria-label="Minimum fit"><option value="0">Any score</option><option value="50">50+ fit</option><option value="75">75+ fit</option></select>
+<select id="sort" aria-label="Sort"><option value="score">Highest fit</option><option value="beds">Most beds</option><option value="due">Earliest due</option><option value="name">A–Z</option></select>
+</div>
+<div id="list"></div>
+</section>
+<section class="card" id="assistant" hidden>
+<div class="assistantintro"><span id="spark"></span><h2>Ask about your hospitals</h2><p class="muted">Search saved profiles by service, city, bed count or score. Choose a result to inspect the evidence.</p></div>
+<form id="questionForm"><input id="question" required maxlength="220" placeholder="Which hospitals have over 300 beds?" aria-label="Question"><button class="primary">Quick search</button><button id="interpret" type="button" hidden>Ask Qwen</button></form>
+<div id="interpretation" class="muted"></div><div id="examples"></div><div id="answer" aria-live="polite"></div>
+</section>
+<footer id="footer"></footer>
+</main></div>
+<dialog id="drawer"><div class="row"><span class="overline">Hospital profile</span><button data-close aria-label="Close">×</button></div><div id="detail"></div></dialog>
+<dialog id="comparison"><div class="row"><h2>Compare hospitals</h2><button data-close aria-label="Close">×</button></div><div id="comparebody"></div></dialog>
+<dialog id="research"><form id="form">
+<div class="line"><h2>New research</h2><button type="button" data-close aria-label="Close">×</button></div>
+<p>Search public profiles online. Qwen processes the text locally. Existing live leads are skipped.</p>
+<label>City<input required id="city" value="Mumbai" maxlength="50"></label>
+<label>Discovery<select id="method"><option value="directory">Hospital directories</option><option value="duck">DuckDuckGo + directories</option><option value="direct">Paste hospital profile URLs</option></select></label>
+<label hidden id="urlbox">Vaidam or HexaHealth · one URL per line<textarea id="urls" rows="5"></textarea></label>
+<label>New leads to collect<input id="limit" type="number" min="1" max="10" value="5" required></label>
+<div class="note" id="hint">Checking local model…</div>
+<button class="primary" id="start">Start research</button>
+</form></dialog>
+<dialog id="downloads"><div class="line"><h2>Export records</h2><button data-close aria-label="Close">×</button></div>
+<p>Download all records or keep samples out of your submission. Filters on the desk do not affect downloads.</p>
+<h3>Live leads only</h3><div class="actions"><a href="/export.csv?live">CRM · CSV ↓</a><a href="/export.json?live">Drafts &amp; history · JSON ↓</a></div>
+<h3>All leads including samples</h3><div class="actions"><a href="/export.csv">CRM · CSV ↓</a><a href="/export.json">Drafts &amp; history · JSON ↓</a></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="desk.js"></script></body></html>

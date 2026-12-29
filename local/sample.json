@@ -1,0 +1,210 @@
+[
+  {
+    "hospital": "Kokilaben Dhirubhai Ambani Hospital, Mumbai",
+    "url": "https://www.vaidam.com/hospitals/kokilaben-dhirubhai-ambani-hospital-mumbai",
+    "text": "neurosurgery • cardiac surgery • oncology • JCI • Number of beds 750",
+    "city": "Mumbai",
+    "origin": "Sample",
+    "model": "qwen2.5:3b",
+    "facts": {
+      "accreditation": "JCI",
+      "leader": null,
+      "contact": null,
+      "news": null,
+      "services": [
+        "neurosurgery",
+        "cardiac surgery",
+        "oncology"
+      ],
+      "beds": 750,
+      "insurance": null
+    },
+    "points": {
+      "Capacity · 20 max": 20,
+      "Clinical breadth · 20 max": 15,
+      "Complex care · 25 max": 25,
+      "Insurance or cashless services · 20 max": 0,
+      "Accreditation · 15 max": 15
+    },
+    "score": 75,
+    "draft": {
+      "subject": "neurosurgery | A discharge review question",
+      "body": "Hello Kokilaben Dhirubhai Ambani Hospital, Mumbai team,\n\nI saw neurosurgery listed in your hospital profile. When an implant is billed, who checks that its identifier matches the operative note before discharge?\n\nAn AI claims assistant could compare the implant sticker, theatre note and bill, then show the reviewer any mismatched identifiers alongside the source lines.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve",
+      "follow_up": "Would a sample neurosurgery claim and its supporting documents be useful for your team to review?"
+    },
+    "question": "When an implant is billed, who checks that its identifier matches the operative note before discharge?",
+    "status": "Drafted",
+    "created": "2026-12-29T17:43:08+00:00",
+    "updated": "2026-12-29T17:43:08+00:00",
+    "due": "2027-01-02T17:43:08+00:00",
+    "scoring_version": 2,
+    "coverage": 43,
+    "readiness": 40
+  },
+  {
+    "hospital": "Nanavati Super Specialty Hospital, Mumbai",
+    "url": "https://www.vaidam.com/hospitals/nanavati-super-specialty-hospital-mumbai",
+    "text": "Bariatric Surgery • Gastro-Intestinal Surgery • NABH • Number of beds 350",
+    "city": "Mumbai",
+    "origin": "Sample",
+    "model": "qwen2.5:3b",
+    "facts": {
+      "accreditation": "NABH",
+      "leader": null,
+      "contact": null,
+      "news": null,
+      "services": [
+        "Bariatric Surgery",
+        "Gastro-Intestinal Surgery"
+      ],
+      "beds": 350,
+      "insurance": null
+    },
+    "points": {
+      "Capacity · 20 max": 20,
+      "Clinical breadth · 20 max": 10,
+      "Complex care · 25 max": 25,
+      "Insurance or cashless services · 20 max": 0,
+      "Accreditation · 15 max": 15
+    },
+    "score": 70,
+    "draft": {
+      "subject": "Bariatric Surgery | A discharge review question",
+      "body": "Hello Nanavati Super Specialty Hospital, Mumbai team,\n\nI saw Bariatric Surgery listed in your hospital profile. If the procedure description changes after preauthorisation, how does the insurance desk decide whether the approval needs amending?\n\nWe could demonstrate an AI claims check that highlights differences between the approved procedure and the final operative summary. Your team would decide whether to request an amendment before discharge.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve",
+      "follow_up": "Would a sample Bariatric Surgery claim and its supporting documents be useful for your team to review?"
+    },
+    "question": "If the procedure description changes after preauthorisation, how does the insurance desk decide whether the approval needs amending?",
+    "status": "Drafted",
+    "created": "2026-12-29T17:43:08+00:00",
+    "updated": "2026-12-29T17:43:08+00:00",
+    "due": "2027-01-02T17:43:08+00:00",
+    "scoring_version": 2,
+    "coverage": 43,
+    "readiness": 40
+  },
+  {
+    "hospital": "Wockhardt Hospital, Mumbai",
+    "url": "https://www.vaidam.com/hospitals/new-age-wockhardt-hospital",
+    "text": "Wockhardt Heart Institute • Wockhardt Critical Care Institute • Wockhardt Stroke Institute • Number of beds 350",
+    "city": "Mumbai",
+    "origin": "Sample",
+    "model": "qwen2.5:3b",
+    "facts": {
+      "accreditation": null,
+      "leader": null,
+      "contact": null,
+      "news": null,
+      "services": [
+        "Wockhardt Heart Institute",
+        "Wockhardt Critical Care Institute",
+        "Wockhardt Stroke Institute"
+      ],
+      "beds": 350,
+      "insurance": null
+    },
+    "points": {
+      "Capacity · 20 max": 20,
+      "Clinical breadth · 20 max": 15,
+      "Complex care · 25 max": 25,
+      "Insurance or cashless services · 20 max": 0,
+      "Accreditation · 15 max": 0
+    },
+    "score": 60,
+    "draft": {
+      "subject": "Wockhardt Stroke Institute | A discharge review question",
+      "body": "Hello Wockhardt Hospital, Mumbai team,\n\nI saw Wockhardt Stroke Institute listed in your hospital profile. When a discharge plan includes follow-up therapy, how does the reviewer check which visits the insurer has authorised?\n\nOur proposed AI assistant would compare the discharge summary with the approval letter and flag any difference in the number of covered sessions for a claims reviewer.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve",
+      "follow_up": "Would a sample Wockhardt Stroke Institute claim and its supporting documents be useful for your team to review?"
+    },
+    "question": "When a discharge plan includes follow-up therapy, how does the reviewer check which visits the insurer has authorised?",
+    "status": "Drafted",
+    "created": "2026-12-29T17:43:08+00:00",
+    "updated": "2026-12-29T17:43:08+00:00",
+    "due": "2027-01-02T17:43:08+00:00",
+    "scoring_version": 2,
+    "coverage": 29,
+    "readiness": 40
+  },
+  {
+    "hospital": "Zynova Shalby Hospital",
+    "url": "https://www.vaidam.com/hospitals/zynova-shalby-hospital",
+    "text": "arthroscopy • joint replacements • NABH • Number of beds 100",
+    "city": "Mumbai",
+    "origin": "Sample",
+    "model": "qwen2.5:3b",
+    "facts": {
+      "accreditation": "NABH",
+      "leader": null,
+      "contact": null,
+      "news": null,
+      "services": [
+        "arthroscopy",
+        "joint replacements"
+      ],
+      "beds": 100,
+      "insurance": null
+    },
+    "points": {
+      "Capacity · 20 max": 15,
+      "Clinical breadth · 20 max": 10,
+      "Complex care · 25 max": 25,
+      "Insurance or cashless services · 20 max": 0,
+      "Accreditation · 15 max": 15
+    },
+    "score": 65,
+    "draft": {
+      "subject": "joint replacements | A discharge review question",
+      "body": "Hello Zynova Shalby Hospital team,\n\nI saw joint replacements listed in your hospital profile. How do you distinguish the attachments needed for a day-case procedure from those required for joint replacements?\n\nWe could show an AI claims assistant comparing the planned procedure with the payer checklist. It would flag an absent implant invoice only when the procedure requires one, leaving the decision with your reviewer.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve",
+      "follow_up": "Would a sample joint replacements claim and its supporting documents be useful for your team to review?"
+    },
+    "question": "How do you distinguish the attachments needed for a day-case procedure from those required for joint replacements?",
+    "status": "Drafted",
+    "created": "2026-12-29T17:43:08+00:00",
+    "updated": "2026-12-29T17:43:08+00:00",
+    "due": "2027-01-02T17:43:08+00:00",
+    "scoring_version": 2,
+    "coverage": 43,
+    "readiness": 40
+  },
+  {
+    "hospital": "Fortis Hospital, Mulund, Mumbai",
+    "url": "https://www.vaidam.com/hospitals/fortis-hospital-mulund-mumbai",
+    "text": "multi-organ transplants • heart transplants • Bone Marrow Transplant Unit • JCI • Number of beds 400",
+    "city": "Mumbai",
+    "origin": "Sample",
+    "model": "qwen2.5:3b",
+    "facts": {
+      "accreditation": "JCI",
+      "leader": null,
+      "contact": null,
+      "news": null,
+      "services": [
+        "multi-organ transplants",
+        "heart transplants",
+        "Bone Marrow Transplant Unit"
+      ],
+      "beds": 400,
+      "insurance": null
+    },
+    "points": {
+      "Capacity · 20 max": 20,
+      "Clinical breadth · 20 max": 15,
+      "Complex care · 25 max": 25,
+      "Insurance or cashless services · 20 max": 0,
+      "Accreditation · 15 max": 15
+    },
+    "score": 75,
+    "draft": {
+      "subject": "Bone Marrow Transplant Unit | A discharge review question",
+      "body": "Hello Fortis Hospital, Mulund, Mumbai team,\n\nI saw Bone Marrow Transplant Unit listed in your hospital profile. When an admission needs several extensions, how does the billing team check for gaps between approved dates?\n\nOur proposed AI claims assistant would assemble the authorisation letters into a timeline, link each date to its source and flag any uncovered interval for review before discharge.\n\nCould we walk through a sample claim together in ten minutes?\n\nSuraj Surve",
+      "follow_up": "Would a sample Bone Marrow Transplant Unit claim and its supporting documents be useful for your team to review?"
+    },
+    "question": "When an admission needs several extensions, how does the billing team check for gaps between approved dates?",
+    "status": "Drafted",
+    "created": "2026-12-29T17:43:08+00:00",
+    "updated": "2026-12-29T17:43:08+00:00",
+    "due": "2027-01-02T17:43:08+00:00",
+    "scoring_version": 2,
+    "coverage": 43,
+    "readiness": 40
+  }
+]

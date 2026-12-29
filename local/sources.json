@@ -1,0 +1,27 @@
+[
+  {
+    "hospital": "Kokilaben Dhirubhai Ambani Hospital, Mumbai",
+    "url": "https://www.vaidam.com/hospitals/kokilaben-dhirubhai-ambani-hospital-mumbai",
+    "text": "neurosurgery • cardiac surgery • oncology • JCI • Number of beds 750"
+  },
+  {
+    "hospital": "Nanavati Super Specialty Hospital, Mumbai",
+    "url": "https://www.vaidam.com/hospitals/nanavati-super-specialty-hospital-mumbai",
+    "text": "Bariatric Surgery • Gastro-Intestinal Surgery • NABH • Number of beds 350"
+  },
+  {
+    "hospital": "Wockhardt Hospital, Mumbai",
+    "url": "https://www.vaidam.com/hospitals/new-age-wockhardt-hospital",
+    "text": "Wockhardt Heart Institute • Wockhardt Critical Care Institute • Wockhardt Stroke Institute • Number of beds 350"
+  },
+  {
+    "hospital": "Zynova Shalby Hospital",
+    "url": "https://www.vaidam.com/hospitals/zynova-shalby-hospital",
+    "text": "arthroscopy • joint replacements • NABH • Number of beds 100"
+  },
+  {
+    "hospital": "Fortis Hospital, Mulund, Mumbai",
+    "url": "https://www.vaidam.com/hospitals/fortis-hospital-mulund-mumbai",
+    "text": "multi-organ transplants • heart transplants • Bone Marrow Transplant Unit • JCI • Number of beds 400"
+  }
+]
