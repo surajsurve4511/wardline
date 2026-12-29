@@ -1,87 +1,87 @@
 [
   {
-    "hospital": "Jaslok Hospital and Research Centre",
-    "source_url": "https://www.jaslokhospital.net/",
-    "status": "Drafted",
-    "model": "Illustrative sample · Codex, no Gemini call",
-    "subject": "Radiation Oncology claims across treatment sessions",
-    "body": "Hello Jaslok operations team,\n\nFor Radiation Oncology, how do you reconcile delivered fractions with the treatment plan before submitting a claim?\n\nOur AI assistant could compare the session log with the approved plan and flag discrepancies for a billing specialist. The same review could check that the final treatment summary is ready for the discharge packet.\n\nWould a short walkthrough using a fictional course of treatment be useful?",
-    "follow_up": "Would it help to see a sample exception report for a rescheduled radiation session?",
+    "hospital": "Kokilaben Dhirubhai Ambani Hospital, Mumbai",
+    "source_url": "https://www.vaidam.com/hospital/kokilaben-dhirubhai-ambani-hospital-mumbai",
+    "status": "Approved",
+    "model": "Illustrative drafts · simulated Gemini",
+    "subject": "Checking consumables for robotic surgeries",
+    "body": "Hello Kokilaben team,\n\nYour profile describes your work in robotic surgeries. When an instrument is added during a procedure, who reconciles it with the approved package before discharge?\n\nOur AI claims assistant could compare the theatre log with the package terms and flag line items that need supporting notes. The reviewer would see the source entry beside each flagged charge.\n\nWould a brief walkthrough using a simulated theatre log be useful?",
+    "follow_up": "May I send a sample showing which consumables fall outside a surgical package?",
     "subject_evidence": {
-      "value": "Radiation Oncology",
-      "url": "https://www.jaslokhospital.net/",
-      "excerpt": "Plastic & Reconstructive Surgery Psychiatry Psychology Radiation Oncology Respiratory Medicine Rheumatology Robotic Surgery Spin"
+      "value": "robotic surgeries",
+      "url": "https://www.vaidam.com/hospital/kokilaben-dhirubhai-ambani-hospital-mumbai",
+      "excerpt": "s the only Indian hospital to perform the fastest 1000 robotic surgeries within 48 months of launch and overall over 3615 robot"
     },
-    "drafted_at": "2026-12-29T10:00:35+00:00",
-    "follow_up_at": "2027-01-02T10:00:35+00:00",
+    "drafted_at": "2026-12-29T10:06:52+00:00",
+    "follow_up_at": "2027-01-02T10:06:52+00:00",
     "trigger": "Day 4: review only if sent and unanswered"
   },
   {
-    "hospital": "Lilavati Hospital and Research Centre",
-    "source_url": "https://www.lilavatihospital.com/",
+    "hospital": "Nanavati Super Specialty Hospital, Mumbai",
+    "source_url": "https://www.vaidam.com/hospital/nanavati-super-specialty-hospital-mumbai",
     "status": "Drafted",
-    "model": "Illustrative sample · Codex, no Gemini call",
-    "subject": "Liver Transplant and HPB Surgery claim reviews",
-    "body": "Hello Lilavati team,\n\nIn Liver Transplant and HPB Surgery, an operative plan can change after the initial authorization. Who checks whether the final procedure still matches the approved scope?\n\nWe offer an AI tool that compares the operative note, authorization and itemized bill. It highlights differences for a reviewer before the discharge claim goes to the insurer.\n\nCould we walk your insurance desk through a simulated change in procedure in 15 minutes?",
-    "follow_up": "May I send a side-by-side example of an initial authorization and a revised procedure for your team to review?",
+    "model": "Illustrative drafts · simulated Gemini",
+    "subject": "Bariatric Surgery and preauthorization evidence",
+    "body": "Hello Nanavati operations team,\n\nFor Bariatric Surgery, what does your billing team do when a payer asks for the history behind a prior authorization?\n\nOur AI tool could organize the referral, assessment and procedure notes into a dated evidence checklist. A claims reviewer could spot a missing document before the final discharge packet goes out.\n\nCould we compare this approach with your current checklist in a short demo?",
+    "follow_up": "Would a mock bariatric authorization checklist help your team evaluate the idea?",
     "subject_evidence": {
-      "value": "Liver Transplant and HPB Surgery",
-      "url": "https://www.lilavatihospital.com/",
-      "excerpt": "ns Media & Press Releases Specialities Pain Management Liver Transplant and HPB Surgery Gastrointestinal Surgery Hypertension Clinic Cardiolog"
+      "value": "Bariatric Surgery",
+      "url": "https://www.vaidam.com/hospital/nanavati-super-specialty-hospital-mumbai",
+      "excerpt": "seases, Gastro-Intestinal Surgery and Minimal Access & Bariatric Surgery in North India. Hospital has won the NABH Nursing Exce"
     },
-    "drafted_at": "2026-12-29T10:00:35+00:00",
-    "follow_up_at": "2027-01-02T10:00:35+00:00",
+    "drafted_at": "2026-12-29T10:06:52+00:00",
+    "follow_up_at": "2027-01-02T10:06:52+00:00",
     "trigger": "Day 4: review only if sent and unanswered"
   },
   {
-    "hospital": "Kokilaben Dhirubhai Ambani Hospital",
-    "source_url": "https://www.kokilabenhospital.com/",
+    "hospital": "Wockhardt Hospital, Mumbai",
+    "source_url": "https://www.vaidam.com/hospital/new-age-wockhardt-hospital",
     "status": "Drafted",
-    "model": "Illustrative sample · Codex, no Gemini call",
-    "subject": "Device records for Cardiac Sciences claims",
-    "body": "Hello Kokilaben operations team,\n\nFor a Cardiac Sciences case involving a stent, when does your team check the implant label against the final bill?\n\nOur AI assistant can pair device details in the procedure report with billed items and flag missing documentation before discharge. A claims reviewer decides which discrepancies need clarification.\n\nWould you be open to testing the checklist on a fictional cardiac case in a short demo?",
-    "follow_up": "Could I share a sample checklist covering the stent label, procedure report and billed device?",
+    "model": "Illustrative drafts · simulated Gemini",
+    "subject": "Wockhardt Stroke Institute discharge timelines",
+    "body": "Hello Wockhardt team,\n\nI noticed the Wockhardt Stroke Institute and your profile’s reference to a paperless ICU. How do reviewers check the transition from intensive care to a ward against the final bill?\n\nWe could demonstrate an AI assistant that compares transfer times with room charges and highlights overlapping entries before the discharge claim is submitted.\n\nWould your revenue cycle team have ten minutes to review a fictional case?",
+    "follow_up": "Could I share a sample ICU transfer timeline with one overlapping charge highlighted?",
     "subject_evidence": {
-      "value": "Cardiac Sciences",
-      "url": "https://www.kokilabenhospital.com/",
-      "excerpt": "of Excellence Accident & Emergency Bone & Joint Cancer Cardiac Sciences Children Children's Heart Cosmetology & Plastic Surger"
+      "value": "Wockhardt Stroke Institute",
+      "url": "https://www.vaidam.com/hospital/new-age-wockhardt-hospital",
+      "excerpt": "rt Institute The Wockhardt Critical Care Institute The Wockhardt Stroke Institute Wockhardt Hospital is one of the tertiary, super speci"
     },
-    "drafted_at": "2026-12-29T10:00:35+00:00",
-    "follow_up_at": "2027-01-02T10:00:35+00:00",
+    "drafted_at": "2026-12-29T10:06:52+00:00",
+    "follow_up_at": "2027-01-02T10:06:52+00:00",
     "trigger": "Day 4: review only if sent and unanswered"
   },
   {
-    "hospital": "Sakra World Hospital",
-    "source_url": "https://www.sakraworldhospital.com/",
+    "hospital": "Zynova Shalby Hospital",
+    "source_url": "https://www.vaidam.com/hospital/zynova-shalby-hospital",
     "status": "Drafted",
-    "model": "Illustrative sample · Codex, no Gemini call",
-    "subject": "Robotic Assisted Orthopaedic Surgery discharge checks",
-    "body": "Hello Sakra operations team,\n\nYour site lists both Robotic Assisted Orthopaedic Surgery and Robotic Assisted Rehabilitation. When a patient moves between those services, how does your team distinguish inpatient charges from planned rehabilitation?\n\nOur AI claims assistant can compare the discharge plan with the insurer’s authorization and highlight sessions that may require a separate approval.\n\nCould we show you that handoff using a sample knee surgery case?",
-    "follow_up": "Would a mock discharge plan showing which rehabilitation sessions need an authorization check be useful?",
+    "model": "Illustrative drafts · simulated Gemini",
+    "subject": "Matching implant records for joint replacements",
+    "body": "Hello Zynova Shalby team,\n\nYour hospital’s work in arthroscopy and joint replacements caught my attention. When a replacement implant is used, how does the insurance desk verify the identifier on the invoice against the operative record?\n\nOur AI claims assistant could display both references together and flag differences for a human reviewer before discharge.\n\nWould you like to see a de-identified example using synthetic implant records?",
+    "follow_up": "Would a one-page example of an implant mismatch be useful for your billing lead?",
     "subject_evidence": {
-      "value": "Robotic Assisted Orthopaedic Surgery",
-      "url": "https://www.sakraworldhospital.com/",
-      "excerpt": "tres & Specialities Doctors Pay Online Robotic Surgery Robotic Assisted Orthopaedic Surgery Robotic Assisted Urological Surgery Robotic Assisted G"
+      "value": "joint replacements",
+      "url": "https://www.vaidam.com/hospital/zynova-shalby-hospital",
+      "excerpt": " NABH accreditation and is a leader in arthroscopy and joint replacements. The Zynova Shalby Hospital has won many titles, inclu"
     },
-    "drafted_at": "2026-12-29T10:00:36+00:00",
-    "follow_up_at": "2027-01-02T10:00:36+00:00",
+    "drafted_at": "2026-12-29T10:06:52+00:00",
+    "follow_up_at": "2027-01-02T10:06:52+00:00",
     "trigger": "Day 4: review only if sent and unanswered"
   },
   {
-    "hospital": "Breach Candy Hospital Trust",
-    "source_url": "https://www.breachcandyhospital.org/",
+    "hospital": "Wockhardt Super Speciality Hospital, Mira Road",
+    "source_url": "https://www.vaidam.com/hospital/wockhardt-super-speciality-hospital-mira-road",
     "status": "Drafted",
-    "model": "Illustrative sample · Codex, no Gemini call",
-    "subject": "Infusion documentation for Medical Oncology",
-    "body": "Hello Breach Candy operations team,\n\nI noticed your Medical Oncology service and online insurance forms. For an infusion visit, how does the claims team confirm that the administered dose matches the billed quantity?\n\nOur AI assistant could check the medication administration record against invoice units and flag a mismatch before discharge. Staff could then review the relevant entries together.\n\nWould a ten-minute demo using a simulated infusion claim be worthwhile?",
-    "follow_up": "May I send a sample review showing how a dose recorded in milligrams maps to billed vial units?",
+    "model": "Illustrative drafts · simulated Gemini",
+    "subject": "Supporting documents for cardiac procedures",
+    "body": "Hello Mira Road team,\n\nYour profile mentions electronic medical records and cardiac procedures. How quickly can the claims desk locate the specific note that supports an intervention when a payer asks for clarification?\n\nOur AI assistant could link each billed procedure to a supporting passage in the record and flag missing evidence for review before discharge.\n\nCould we show the workflow with a mock cardiac claim next week?",
+    "follow_up": "May I send an example linking three claim lines to their supporting procedure notes?",
     "subject_evidence": {
-      "value": "Medical Oncology",
-      "url": "https://www.breachcandyhospital.org/",
-      "excerpt": "ecology Paediatrics EEG and EMG Maxillo Facial Surgery Medical Oncology GI & Hepatopancreatobiliary Surgery Laboratory Service"
+      "value": "cardiac procedures",
+      "url": "https://www.vaidam.com/hospital/wockhardt-super-speciality-hospital-mira-road",
+      "excerpt": "d NABH. Over 15,000 surgeries, 3,000 deliveries, 4,000 cardiac procedures, and 3000 orthopedic procedures have been performed at"
     },
-    "drafted_at": "2026-12-29T10:00:36+00:00",
-    "follow_up_at": "2027-01-02T10:00:36+00:00",
+    "drafted_at": "2026-12-29T10:06:52+00:00",
+    "follow_up_at": "2027-01-02T10:06:52+00:00",
     "trigger": "Day 4: review only if sent and unanswered"
   }
 ]
