@@ -2,7 +2,7 @@
 
 Wardline helps a healthcare sales team decide which hospitals to contact and what to ask. It reads public hospital profiles, checks extracted services against the source, and drafts a proposal about claims or discharge workflows. A reviewer can inspect the evidence, edit the message and approve it. **Wardline never sends email.**
 
-[Open in Google Colab](https://colab.research.google.com/github/surajsurve4511/wardline/blob/main/Wardline.ipynb) · [Notebook setup](COLAB.md) · [Local web app](local/) · [Demo walkthrough](DEMO.md)
+[Open in Google Colab](https://colab.research.google.com/github/surajsurve4511/wardline/blob/main/Wardline.ipynb) · [Notebook setup](COLAB.md) · [Local web app](local/) · [Architecture](#architecture-and-tech-stack) · [Demo walkthrough](DEMO.md)
 
 ![Wardline dashboard showing the review queue and distribution of lead scores](docs/pipeline-overview.png)
 
@@ -16,6 +16,53 @@ Wardline helps a healthcare sales team decide which hospitals to contact and wha
 | Explore the local extension without installing anything | [Download the offline preview](https://raw.githubusercontent.com/surajsurve4511/wardline/main/local/Wardline-Preview.html), save it as HTML and open it in a browser. Select **Hospitals**, then open a record and choose **Evidence**. |
 | Inspect the sample outputs | [Five Mumbai profiles and scores](local/sample/hospital_crm_export.csv) · [Drafts, reminders and history](local/sample/outreach_drafts.json) · [Source terms and URLs](local/sources.json) |
 | Review implementation decisions | [Web app architecture and scoring](local/README.md) · [Colab architecture and prompts](COLAB.md) |
+
+## Architecture and tech stack
+
+Wardline has two runnable implementations. The [Colab notebook](Wardline.ipynb) uses Gemini for structured extraction and a second request for drafting. The [local application](local/) uses Qwen 2.5 3B through Ollama. It requests facts and proposed wording together to reduce model calls on a CPU. Python checks the evidence, calculates the scores and controls what gets saved.
+
+### Local application
+
+```mermaid
+flowchart TD
+    UI[HTML, CSS and JavaScript] -->|Start research| API[Python WSGI server]
+    API --> JOB[Background research thread]
+    JOB --> FETCH[HTTPX and lxml]
+    FETCH <-->|Cache for 24 hours| CACHE[(SQLite page cache)]
+    FETCH -->|Public requests| WEB[Vaidam and HexaHealth]
+    FETCH --> TEXT[Clean facility text]
+    TEXT --> RULES[Clinical vocabulary and patterns]
+    TEXT --> LLM[Ollama with Qwen 2.5 3B]
+    LLM --> SCHEMA[Pydantic Analysis]
+    SCHEMA --> VERIFY[Check claims against source text]
+    RULES --> VERIFY
+    VERIFY --> FIT[Score lead and validate draft]
+    FIT -->|Valid draft| DB[(SQLite leads and events)]
+    FIT -->|Generic or invalid wording| FALLBACK[Service-specific draft]
+    FALLBACK -->|Validate again| DB
+    API <-->|Review, edit and approve| DB
+    API -->|Progress and results| UI
+    DB --> EXPORT[CSV and JSON exports]
+```
+
+| Component | Technology | Engineering decision |
+| --- | --- | --- |
+| [Review desk](local/static/desk.js) | HTML, CSS, vanilla JavaScript | The browser polls the research job and lets reviewers compare hospitals, inspect evidence and edit drafts. |
+| [API and job control](local/app.py) | Python 3.10+, `wsgiref`, `threading` | A worker handles research while the server continues serving the dashboard on `127.0.0.1:8765`. One research job runs at a time. |
+| [Discovery and scraping](local/discovery.py) | HTTPX, lxml, optional DDGS | City search, DuckDuckGo or direct links lead to allowed directory profiles. Request spacing, bounded retries and a 24-hour cache reduce repeat traffic. |
+| [Extraction](local/engine.py) | Ollama, Qwen 2.5 3B, Pydantic | The [prompt](local/prompt.py) treats web text as untrusted. A strict JSON schema specifies the expected fields and allows missing facts. |
+| [Evidence and scoring](local/intelligence.py) | Python regular expressions and clinical terminology | Rules exclude amenities, recover facts missed by the model and calculate [fit, coverage and readiness](local/README.md#scoring-version-2) separately. |
+| [CRM](local/store.py) | SQLite, Python CSV and JSON libraries | A unique source identity prevents repeat imports. A transaction saves each edit with its history event. A revision check rejects stale edits from another tab. |
+| [Optional assistant](local/assistant.py) | Qwen and a Pydantic filter schema | The model proposes search filters. Python applies them to saved records. Quick search also works without inference. |
+
+### How one hospital becomes a draft
+
+1. **Collect evidence.** A research request starts a background job. It skips known profile URLs, reads the page and removes navigation and unrelated content.
+2. **Check the model output.** Schema validation checks the response structure. A separate pass checks the text for clinical terms and supporting evidence. A page with no verified service is skipped after one validation retry.
+3. **Choose the wording.** The subject and body must share a verified service. The body must stay under 150 words and mention AI and claims or discharge. If the proposed wording fails these checks or is too generic, the app builds a service-specific draft, validates it again and labels its origin.
+4. **Record the decision.** SQLite stores the source, score breakdown, draft and event history. The Day 4 reminder is set 96 hours after drafting. Approval records a human decision. Reviewers must confirm delivery and check for replies before following up.
+
+**Data boundary.** Public search and directory requests use the internet. The local app sends model prompts to Ollama on `127.0.0.1:11434`. In Gemini mode, the notebook sends selected public excerpts to Gemini. Both workflows are intended for public institutional information only.
 
 ## From a hospital profile to an outreach draft
 
@@ -53,21 +100,6 @@ The updated local app filters amenity text, checks clinical terminology and reco
 | **Total** | **75** |
 
 Both the extraction and the weights changed. The score prioritizes review. It does not measure conversion probability or establish a hospital's operational problems.
-
-## How the local app works
-
-```mermaid
-flowchart TD
-    A[City search or directory URLs] --> B[HTTPX and lxml extraction]
-    B --> C[Qwen structured output and clinical rules]
-    C --> D[Verify facts and score the lead]
-    D --> E[Validate draft or use a service-specific fallback]
-    E --> F[SQLite records and history]
-    F --> G[Human review and approval]
-    F --> H[Day 4 reminder and exports]
-```
-
-The draft must include a verified service in both the subject and body and stay below 150 body words. Missing facts remain unknown. Day 4 is a reminder 96 hours after drafting. Reviewers must confirm that the original message was sent and remains unanswered.
 
 ## Run locally on Linux
 
