@@ -4,6 +4,10 @@ Wardline helps a healthcare sales team decide which hospitals to contact and wha
 
 [Open in Google Colab](https://colab.research.google.com/github/surajsurve4511/wardline/blob/main/Wardline.ipynb) · [Notebook setup](COLAB.md) · [Local web app](local/) · [Demo walkthrough](DEMO.md)
 
+![Wardline dashboard showing the review queue and distribution of lead scores](docs/pipeline-overview.png)
+
+*The All records view combines live research and sample profiles. Of 15 records, nine scored at least 75 and all 15 had drafts awaiting review.*
+
 ## Review the submission
 
 | Goal | Where to start |
@@ -12,6 +16,22 @@ Wardline helps a healthcare sales team decide which hospitals to contact and wha
 | Explore the local extension without installing anything | [Download the offline preview](https://raw.githubusercontent.com/surajsurve4511/wardline/main/local/Wardline-Preview.html), save it as HTML and open it in a browser. Select **Hospitals**, then open a record and choose **Evidence**. |
 | Inspect the sample outputs | [Five Mumbai profiles and scores](local/sample/hospital_crm_export.csv) · [Drafts, reminders and history](local/sample/outreach_drafts.json) · [Source terms and URLs](local/sources.json) |
 | Review implementation decisions | [Web app architecture and scoring](local/README.md) · [Colab architecture and prompts](COLAB.md) |
+
+## From a hospital profile to an outreach draft
+
+### 1. Compare hospital records
+
+The directory distinguishes live records from samples. Filter by stage or score, then compare up to three hospitals. Each row shows how much evidence was available alongside the business fit score.
+
+![Hospital directory with source labels, evidence coverage, opportunities and lead scores](docs/hospital-directory.png)
+
+### 2. Check the evidence before outreach
+
+Global Hospital & Research Institute Pune scored **95/100 for business fit** but only **40/100 for outreach readiness**. Four of seven evidence fields were populated (57%), and the office email was still unverified. The reviewer needs to confirm a recipient before using the draft.
+
+![Global Hospital profile with a cardiology draft, missing email warning and Day 4 reminder](docs/draft-review.png)
+
+The 74-word draft uses service-specific rules. It asks how the team handles a change from a diagnostic procedure to an intervention. The Day 4 reminder is saved for review. The optional Ask Qwen feature did not return a response during this demonstration.
 
 ## A finding from the Pune run
 
