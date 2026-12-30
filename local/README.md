@@ -12,7 +12,7 @@ bash start.sh
 
 Open [Wardline](http://127.0.0.1:8765) in your browser. Stop it with Ctrl+C. The launcher uses installed Python packages if available or installs missing packages into .venv using uv or pip. Python 3.10+ is required. If Ollama is installed but stopped, the launcher tries to start it on loopback. When running under a different user, check that the service can see the model.
 
-Use [Ollama](https://ollama.com/) with qwen2.5:3b. Run `ollama list` first. Only if the model is absent, run `ollama pull qwen2.5:3b`. The target workstation already has the model in the system Ollama store. Existing samples, edits and exports work even if the model is unavailable.
+Use [Ollama](https://ollama.com/) with qwen2.5:3b. Run `ollama list` first. Only if the model is absent, run `ollama pull qwen2.5:3b`. Existing samples, edits and exports work even if the model is unavailable.
 
 **Offline preview.** Open Wardline-Preview.html directly in a browser. It contains five examples and supports filters, edits, approvals and JSON export. Browser storage is separate from the server database and depends on local file permissions. Export changes before moving the file. Start the app for discovery and SQLite.
 
@@ -22,7 +22,7 @@ Use [Ollama](https://ollama.com/) with qwen2.5:3b. Run `ollama list` first. Only
 - **Hospitals** supports search, stage, fit threshold and sorting. Select two or three hospitals for a side-by-side comparison. Open the hospital name in the comparison to check its evidence.
 - **Outreach** opens the review queue. Use the stage menu to find approved leads. The Evidence tab separates source facts from a suggested use case. Opportunity labels are service-based suggestions for discussion.
 - **Follow-ups** shows an ascending schedule. Open any row to edit the proposed reminder. No messages leave the app.
-- **Assistant** offers keyword and numeric filters in both versions. Try “Over 300 beds”, “High fit in Mumbai” or “Why did Fortis score 85?”. Quick search supports simple phrases. When Ollama is connected, **Ask Qwen** interprets more flexible questions into a restricted set of filters. Check the interpreted filters before relying on a result. Python applies them to saved records. The model cannot run SQL, change leads or send messages. Unknown bed counts are excluded from bed ranges.
+- **Assistant** offers keyword and numeric filters in both versions. Try “Over 300 beds”, “High fit in Mumbai” or “Why did Fortis score 75?”. Quick search supports simple phrases. When Ollama is connected, **Ask Qwen** interprets more flexible questions into a restricted set of filters. Check the interpreted filters before relying on a result. Python applies them to saved records. The model cannot run SQL, change leads or send messages. Unknown bed counts are excluded from bed ranges.
 
 The offline preview supports sample review, comparison, quick search and JSON download. Prior preview versions may use separate local browser storage. SQLite remains the source of truth for the running application.
 
